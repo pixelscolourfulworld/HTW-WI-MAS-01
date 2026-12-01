@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_sub_fertigung_massanfertigung" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:process id="sub_fertigung_massanfertigung" name="Subprozess: Maßanfertigung fertigen und prüfen" isExecutable="true">
+    <bpmn:startEvent id="Start_Fertigung" name="Fertigung gestartet"><bpmn:outgoing>Flow_f1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_Scanpruefung" name="Scan-Daten und Anforderungen prüfen"><bpmn:incoming>Flow_f1</bpmn:incoming><bpmn:outgoing>Flow_f2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Konstruieren" name="Hilfsmittel konstruieren"><bpmn:incoming>Flow_f2</bpmn:incoming><bpmn:outgoing>Flow_f3</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Fertigen" name="Hilfsmittel fertigen"><bpmn:incoming>Flow_f3</bpmn:incoming><bpmn:outgoing>Flow_f4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Merge"><bpmn:incoming>Flow_f4</bpmn:incoming><bpmn:incoming>Flow_f_loop</bpmn:incoming><bpmn:outgoing>Flow_f5</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_QK" name="Qualitätskontrolle durchführen"><bpmn:extensionElements><camunda:formData><camunda:formField id="qualitaetOk" label="Anforderungen erfüllt?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_f5</bpmn:incoming><bpmn:outgoing>Flow_f6</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_QK" name="Qualität bestanden?" default="Flow_f_nein"><bpmn:incoming>Flow_f6</bpmn:incoming><bpmn:outgoing>Flow_f_ja</bpmn:outgoing><bpmn:outgoing>Flow_f_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Nachbearbeitung" name="Nachbearbeitung durchführen"><bpmn:incoming>Flow_f_nein</bpmn:incoming><bpmn:outgoing>Flow_f_loop</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Freigabe" name="Zur Auslieferung freigeben"><bpmn:incoming>Flow_f_ja</bpmn:incoming><bpmn:outgoing>Flow_f_end</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Fertigung" name="Maßanfertigung fertiggestellt"><bpmn:incoming>Flow_f_end</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_f1" sourceRef="Start_Fertigung" targetRef="Task_Scanpruefung" />
+    <bpmn:sequenceFlow id="Flow_f2" sourceRef="Task_Scanpruefung" targetRef="Task_Konstruieren" />
+    <bpmn:sequenceFlow id="Flow_f3" sourceRef="Task_Konstruieren" targetRef="Task_Fertigen" />
+    <bpmn:sequenceFlow id="Flow_f4" sourceRef="Task_Fertigen" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_f5" sourceRef="Gateway_Merge" targetRef="Task_QK" />
+    <bpmn:sequenceFlow id="Flow_f6" sourceRef="Task_QK" targetRef="Gateway_QK" />
+    <bpmn:sequenceFlow id="Flow_f_ja" sourceRef="Gateway_QK" targetRef="Task_Freigabe" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${qualitaetOk == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_f_nein" sourceRef="Gateway_QK" targetRef="Task_Nachbearbeitung" name="nein" />
+    <bpmn:sequenceFlow id="Flow_f_loop" sourceRef="Task_Nachbearbeitung" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_f_end" sourceRef="Task_Freigabe" targetRef="End_Fertigung" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_sub_fertigung_massanfertigung">
+    <bpmndi:BPMNPlane id="BPMNPlane_sub_fertigung_massanfertigung" bpmnElement="sub_fertigung_massanfertigung">
+      <bpmndi:BPMNShape id="Start_Fertigung_di" bpmnElement="Start_Fertigung"><dc:Bounds x="162" y="182" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="135" y="223" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Scanpruefung_di" bpmnElement="Task_Scanpruefung"><dc:Bounds x="260" y="160" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Konstruieren_di" bpmnElement="Task_Konstruieren"><dc:Bounds x="420" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Fertigen_di" bpmnElement="Task_Fertigen"><dc:Bounds x="560" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="705" y="175" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_QK_di" bpmnElement="Task_QK"><dc:Bounds x="810" y="160" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_QK_di" bpmnElement="Gateway_QK" isMarkerVisible="true"><dc:Bounds x="985" y="175" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="960" y="142" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Nachbearbeitung_di" bpmnElement="Task_Nachbearbeitung"><dc:Bounds x="950" y="290" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Freigabe_di" bpmnElement="Task_Freigabe"><dc:Bounds x="1090" y="160" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Fertigung_di" bpmnElement="End_Fertigung"><dc:Bounds x="1272" y="182" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1245" y="223" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_f1_di" bpmnElement="Flow_f1"><di:waypoint x="198" y="200" /><di:waypoint x="260" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f2_di" bpmnElement="Flow_f2"><di:waypoint x="380" y="200" /><di:waypoint x="420" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f3_di" bpmnElement="Flow_f3"><di:waypoint x="520" y="200" /><di:waypoint x="560" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f4_di" bpmnElement="Flow_f4"><di:waypoint x="660" y="200" /><di:waypoint x="705" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f5_di" bpmnElement="Flow_f5"><di:waypoint x="755" y="200" /><di:waypoint x="810" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f6_di" bpmnElement="Flow_f6"><di:waypoint x="930" y="200" /><di:waypoint x="985" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f_ja_di" bpmnElement="Flow_f_ja"><di:waypoint x="1035" y="200" /><di:waypoint x="1090" y="200" /><bpmndi:BPMNLabel><dc:Bounds x="1030" y="182" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f_nein_di" bpmnElement="Flow_f_nein"><di:waypoint x="1010" y="225" /><di:waypoint x="1010" y="290" /><bpmndi:BPMNLabel><dc:Bounds x="1018" y="247" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f_loop_di" bpmnElement="Flow_f_loop"><di:waypoint x="950" y="330" /><di:waypoint x="730" y="330" /><di:waypoint x="730" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f_end_di" bpmnElement="Flow_f_end"><di:waypoint x="1210" y="200" /><di:waypoint x="1272" y="200" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

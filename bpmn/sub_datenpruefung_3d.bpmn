@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_sub_datenpruefung_3d" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:process id="sub_datenpruefung_3d" name="Subprozess: Patientendaten und 3D-Scan prüfen" isExecutable="true">
+    <bpmn:startEvent id="Start_Pruefung" name="Prüfung angefordert"><bpmn:outgoing>Flow_s1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_Merge"><bpmn:incoming>Flow_s1</bpmn:incoming><bpmn:incoming>Flow_s_loop</bpmn:incoming><bpmn:outgoing>Flow_s2</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Patientendaten" name="Patientendaten prüfen"><bpmn:incoming>Flow_s2</bpmn:incoming><bpmn:outgoing>Flow_s3</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Scan" name="3D-Scan-Datei prüfen"><bpmn:incoming>Flow_s3</bpmn:incoming><bpmn:outgoing>Flow_s4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Qualitaet" name="Scan-Qualität bewerten"><bpmn:extensionElements><camunda:formData><camunda:formField id="patientendatenVollstaendig" label="Patienten- und Scan-Daten vollständig?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_s4</bpmn:incoming><bpmn:outgoing>Flow_s5</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Vollstaendig" name="Daten vollständig?" default="Flow_s_nein"><bpmn:incoming>Flow_s5</bpmn:incoming><bpmn:outgoing>Flow_s_ja</bpmn:outgoing><bpmn:outgoing>Flow_s_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Anfordern" name="Fehlende Daten beim Kunden anfordern"><bpmn:incoming>Flow_s_nein</bpmn:incoming><bpmn:outgoing>Flow_s_loop</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Dokumentieren" name="Prüfergebnis dokumentieren"><bpmn:incoming>Flow_s_ja</bpmn:incoming><bpmn:outgoing>Flow_s_end</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Pruefung" name="Daten geprüft"><bpmn:incoming>Flow_s_end</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_s1" sourceRef="Start_Pruefung" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_s2" sourceRef="Gateway_Merge" targetRef="Task_Patientendaten" />
+    <bpmn:sequenceFlow id="Flow_s3" sourceRef="Task_Patientendaten" targetRef="Task_Scan" />
+    <bpmn:sequenceFlow id="Flow_s4" sourceRef="Task_Scan" targetRef="Task_Qualitaet" />
+    <bpmn:sequenceFlow id="Flow_s5" sourceRef="Task_Qualitaet" targetRef="Gateway_Vollstaendig" />
+    <bpmn:sequenceFlow id="Flow_s_ja" sourceRef="Gateway_Vollstaendig" targetRef="Task_Dokumentieren" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${patientendatenVollstaendig == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_s_nein" sourceRef="Gateway_Vollstaendig" targetRef="Task_Anfordern" name="nein" />
+    <bpmn:sequenceFlow id="Flow_s_loop" sourceRef="Task_Anfordern" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_s_end" sourceRef="Task_Dokumentieren" targetRef="End_Pruefung" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_sub_datenpruefung_3d">
+    <bpmndi:BPMNPlane id="BPMNPlane_sub_datenpruefung_3d" bpmnElement="sub_datenpruefung_3d">
+      <bpmndi:BPMNShape id="Start_Pruefung_di" bpmnElement="Start_Pruefung"><dc:Bounds x="162" y="182" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="135" y="243" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="235" y="175" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Patientendaten_di" bpmnElement="Task_Patientendaten"><dc:Bounds x="340" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Scan_di" bpmnElement="Task_Scan"><dc:Bounds x="490" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Qualitaet_di" bpmnElement="Task_Qualitaet"><dc:Bounds x="640" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Vollstaendig_di" bpmnElement="Gateway_Vollstaendig" isMarkerVisible="true"><dc:Bounds x="805" y="175" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="780" y="142" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Anfordern_di" bpmnElement="Task_Anfordern"><dc:Bounds x="780" y="290" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Dokumentieren_di" bpmnElement="Task_Dokumentieren"><dc:Bounds x="910" y="160" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Pruefung_di" bpmnElement="End_Pruefung"><dc:Bounds x="1082" y="182" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1060" y="243" width="80" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_s1_di" bpmnElement="Flow_s1"><di:waypoint x="198" y="200" /><di:waypoint x="235" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s2_di" bpmnElement="Flow_s2"><di:waypoint x="285" y="200" /><di:waypoint x="340" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s3_di" bpmnElement="Flow_s3"><di:waypoint x="440" y="200" /><di:waypoint x="490" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s4_di" bpmnElement="Flow_s4"><di:waypoint x="590" y="200" /><di:waypoint x="640" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s5_di" bpmnElement="Flow_s5"><di:waypoint x="740" y="200" /><di:waypoint x="805" y="200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s_ja_di" bpmnElement="Flow_s_ja"><di:waypoint x="855" y="200" /><di:waypoint x="910" y="200" /><bpmndi:BPMNLabel><dc:Bounds x="876" y="182" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s_nein_di" bpmnElement="Flow_s_nein"><di:waypoint x="830" y="225" /><di:waypoint x="830" y="290" /><bpmndi:BPMNLabel><dc:Bounds x="838" y="250" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s_loop_di" bpmnElement="Flow_s_loop"><di:waypoint x="780" y="330" /><di:waypoint x="260" y="330" /><di:waypoint x="260" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_s_end_di" bpmnElement="Flow_s_end"><di:waypoint x="1010" y="200" /><di:waypoint x="1082" y="200" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

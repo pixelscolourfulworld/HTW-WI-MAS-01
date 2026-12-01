@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_p2_wertschoepfung" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_p2_wertschoepfung">
+    <bpmn:participant id="Participant_p2_wertschoepfung" name="OrthoMade GmbH – Wertschöpfung und Fertigung" processRef="p2_wertschoepfung" />
+  </bpmn:collaboration>
+  <bpmn:process id="p2_wertschoepfung" name="P2 Wertschöpfung und Fertigung" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_p2_wertschoepfung">
+      <bpmn:lane id="Lane_Auftrag" name="Auftragsbearbeitung">
+        <bpmn:flowNodeRef>Start_Auftrag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Uebernehmen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Art</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Typ</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Lager" name="Lagerverwaltung">
+        <bpmn:flowNodeRef>Gateway_M0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Entnehmen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Kontrolle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Artikel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Nachbestellen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Zusammenstellen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ausbuchen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Auslieferung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Versand</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Versand</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Fertigung" name="Fertigungsabteilung">
+        <bpmn:flowNodeRef>Call_Fertigung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Nachbearbeitung</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_QK" name="Qualitätskontrolle">
+        <bpmn:flowNodeRef>Task_Endkontrolle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Auftrag" name="Bestätigter Auftrag liegt vor"><bpmn:extensionElements><camunda:formData><camunda:formField id="auftragNr" label="Auftragsnummer" type="string" /><camunda:formField id="kundeId" label="Kunden-ID" type="string" /><camunda:formField id="produktTyp" label="Produkt / Produktkategorie" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_Uebernehmen" name="Bestätigten Auftrag übernehmen"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Art" name="Auftragsart feststellen"><bpmn:extensionElements><camunda:formData><camunda:formField id="istMassanfertigung" label="Patientenindividuelle Maßanfertigung?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Typ" name="Maßanfertigung?" default="Flow_std"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_mass</bpmn:outgoing><bpmn:outgoing>Flow_std</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_M0"><bpmn:incoming>Flow_std</bpmn:incoming><bpmn:incoming>Flow_nachb</bpmn:incoming><bpmn:outgoing>Flow_m0</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Entnehmen" name="Artikel aus Lager entnehmen"><bpmn:incoming>Flow_m0</bpmn:incoming><bpmn:outgoing>Flow_ent</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Kontrolle" name="Artikel kontrollieren"><bpmn:extensionElements><camunda:formData><camunda:formField id="artikelVollstaendig" label="Artikel vollständig und in Ordnung?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_ent</bpmn:incoming><bpmn:outgoing>Flow_kon</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Artikel" name="Artikel vollständig?" default="Flow_art_nein"><bpmn:incoming>Flow_kon</bpmn:incoming><bpmn:outgoing>Flow_art_ja</bpmn:outgoing><bpmn:outgoing>Flow_art_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Nachbestellen" name="Nachbestellung auslösen"><bpmn:incoming>Flow_art_nein</bpmn:incoming><bpmn:outgoing>Flow_nachb</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Zusammenstellen" name="Produkte zusammenstellen"><bpmn:incoming>Flow_art_ja</bpmn:incoming><bpmn:outgoing>Flow_zus</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Ausbuchen" name="Bestand ausbuchen"><bpmn:incoming>Flow_zus</bpmn:incoming><bpmn:outgoing>Flow_ausb</bpmn:outgoing></bpmn:userTask>
+    <bpmn:callActivity id="Call_Fertigung" name="Maßanfertigung fertigen und prüfen" calledElement="sub_fertigung_massanfertigung" camunda:calledElementBinding="latest"><bpmn:extensionElements><camunda:in source="auftragNr" target="auftragNr" /><camunda:in source="kundeId" target="kundeId" /><camunda:in source="produktTyp" target="produktTyp" /><camunda:out source="qualitaetOk" target="qualitaetOk" /></bpmn:extensionElements><bpmn:incoming>Flow_mass</bpmn:incoming><bpmn:outgoing>Flow_call_merge</bpmn:outgoing></bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Gateway_Merge"><bpmn:incoming>Flow_ausb</bpmn:incoming><bpmn:incoming>Flow_call_merge</bpmn:incoming><bpmn:outgoing>Flow_merge_ek</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Endkontrolle" name="Endkontrolle vor Versand"><bpmn:extensionElements><camunda:formData><camunda:formField id="endkontrolleBestanden" label="Produkt erfüllt alle Anforderungen?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_merge_ek</bpmn:incoming><bpmn:incoming>Flow_nach_loop</bpmn:incoming><bpmn:outgoing>Flow_ek_gw</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_End" name="Freigabe erteilt?" default="Flow_end_nein"><bpmn:incoming>Flow_ek_gw</bpmn:incoming><bpmn:outgoing>Flow_end_ja</bpmn:outgoing><bpmn:outgoing>Flow_end_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Nachbearbeitung" name="Nachbearbeitung durchführen"><bpmn:incoming>Flow_end_nein</bpmn:incoming><bpmn:outgoing>Flow_nach_loop</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Auslieferung" name="Auslieferung vorbereiten"><bpmn:incoming>Flow_end_ja</bpmn:incoming><bpmn:outgoing>Flow_ausl</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Versand" name="Versandpapiere erstellen"><bpmn:incoming>Flow_ausl</bpmn:incoming><bpmn:outgoing>Flow_vers</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Versand" name="Auftrag versandbereit"><bpmn:incoming>Flow_vers</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Auftrag" targetRef="Task_Uebernehmen" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Uebernehmen" targetRef="Task_Art" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Art" targetRef="Gateway_Typ" />
+    <bpmn:sequenceFlow id="Flow_mass" sourceRef="Gateway_Typ" targetRef="Call_Fertigung" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${istMassanfertigung == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_std" sourceRef="Gateway_Typ" targetRef="Gateway_M0" name="nein" />
+    <bpmn:sequenceFlow id="Flow_m0" sourceRef="Gateway_M0" targetRef="Task_Entnehmen" />
+    <bpmn:sequenceFlow id="Flow_ent" sourceRef="Task_Entnehmen" targetRef="Task_Kontrolle" />
+    <bpmn:sequenceFlow id="Flow_kon" sourceRef="Task_Kontrolle" targetRef="Gateway_Artikel" />
+    <bpmn:sequenceFlow id="Flow_art_ja" sourceRef="Gateway_Artikel" targetRef="Task_Zusammenstellen" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${artikelVollstaendig == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_art_nein" sourceRef="Gateway_Artikel" targetRef="Task_Nachbestellen" name="nein" />
+    <bpmn:sequenceFlow id="Flow_nachb" sourceRef="Task_Nachbestellen" targetRef="Gateway_M0" />
+    <bpmn:sequenceFlow id="Flow_zus" sourceRef="Task_Zusammenstellen" targetRef="Task_Ausbuchen" />
+    <bpmn:sequenceFlow id="Flow_ausb" sourceRef="Task_Ausbuchen" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_call_merge" sourceRef="Call_Fertigung" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_merge_ek" sourceRef="Gateway_Merge" targetRef="Task_Endkontrolle" />
+    <bpmn:sequenceFlow id="Flow_ek_gw" sourceRef="Task_Endkontrolle" targetRef="Gateway_End" />
+    <bpmn:sequenceFlow id="Flow_end_ja" sourceRef="Gateway_End" targetRef="Task_Auslieferung" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${endkontrolleBestanden == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_end_nein" sourceRef="Gateway_End" targetRef="Task_Nachbearbeitung" name="nein" />
+    <bpmn:sequenceFlow id="Flow_nach_loop" sourceRef="Task_Nachbearbeitung" targetRef="Task_Endkontrolle" />
+    <bpmn:sequenceFlow id="Flow_ausl" sourceRef="Task_Auslieferung" targetRef="Task_Versand" />
+    <bpmn:sequenceFlow id="Flow_vers" sourceRef="Task_Versand" targetRef="End_Versand" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_p2_wertschoepfung">
+    <bpmndi:BPMNPlane id="BPMNPlane_p2_wertschoepfung" bpmnElement="Collaboration_p2_wertschoepfung">
+      <bpmndi:BPMNShape id="Participant_p2_wertschoepfung_di" bpmnElement="Participant_p2_wertschoepfung" isHorizontal="true"><dc:Bounds x="160" y="80" width="2380" height="700" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Auftrag_di" bpmnElement="Lane_Auftrag" isHorizontal="true"><dc:Bounds x="190" y="80" width="2350" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Lager_di" bpmnElement="Lane_Lager" isHorizontal="true"><dc:Bounds x="190" y="240" width="2350" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Fertigung_di" bpmnElement="Lane_Fertigung" isHorizontal="true"><dc:Bounds x="190" y="460" width="2350" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_QK_di" bpmnElement="Lane_QK" isHorizontal="true"><dc:Bounds x="190" y="620" width="2350" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Auftrag_di" bpmnElement="Start_Auftrag"><dc:Bounds x="232" y="142" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="183" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Uebernehmen_di" bpmnElement="Task_Uebernehmen"><dc:Bounds x="320" y="120" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Art_di" bpmnElement="Task_Art"><dc:Bounds x="480" y="120" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Typ_di" bpmnElement="Gateway_Typ" isMarkerVisible="true"><dc:Bounds x="665" y="135" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="640" y="100" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_M0_di" bpmnElement="Gateway_M0" isMarkerVisible="true"><dc:Bounds x="765" y="285" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Entnehmen_di" bpmnElement="Task_Entnehmen"><dc:Bounds x="870" y="270" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Kontrolle_di" bpmnElement="Task_Kontrolle"><dc:Bounds x="1040" y="270" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Artikel_di" bpmnElement="Gateway_Artikel" isMarkerVisible="true"><dc:Bounds x="1205" y="285" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1180" y="252" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Nachbestellen_di" bpmnElement="Task_Nachbestellen"><dc:Bounds x="1180" y="370" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Zusammenstellen_di" bpmnElement="Task_Zusammenstellen"><dc:Bounds x="1310" y="270" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ausbuchen_di" bpmnElement="Task_Ausbuchen"><dc:Bounds x="1470" y="270" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Fertigung_di" bpmnElement="Call_Fertigung"><dc:Bounds x="780" y="500" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="1675" y="285" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Endkontrolle_di" bpmnElement="Task_Endkontrolle"><dc:Bounds x="1800" y="660" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_End_di" bpmnElement="Gateway_End" isMarkerVisible="true"><dc:Bounds x="1985" y="675" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1960" y="730" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Nachbearbeitung_di" bpmnElement="Task_Nachbearbeitung"><dc:Bounds x="1950" y="500" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Auslieferung_di" bpmnElement="Task_Auslieferung"><dc:Bounds x="2150" y="270" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Versand_di" bpmnElement="Task_Versand"><dc:Bounds x="2300" y="270" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Versand_di" bpmnElement="End_Versand"><dc:Bounds x="2462" y="292" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2435" y="333" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="268" y="160" /><di:waypoint x="320" y="160" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="440" y="160" /><di:waypoint x="480" y="160" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="600" y="160" /><di:waypoint x="665" y="160" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_mass_di" bpmnElement="Flow_mass"><di:waypoint x="690" y="185" /><di:waypoint x="690" y="540" /><di:waypoint x="780" y="540" /><bpmndi:BPMNLabel><dc:Bounds x="698" y="360" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_std_di" bpmnElement="Flow_std"><di:waypoint x="715" y="160" /><di:waypoint x="740" y="160" /><di:waypoint x="740" y="310" /><di:waypoint x="765" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="748" y="200" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_m0_di" bpmnElement="Flow_m0"><di:waypoint x="815" y="310" /><di:waypoint x="870" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ent_di" bpmnElement="Flow_ent"><di:waypoint x="990" y="310" /><di:waypoint x="1040" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_kon_di" bpmnElement="Flow_kon"><di:waypoint x="1140" y="310" /><di:waypoint x="1205" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_art_ja_di" bpmnElement="Flow_art_ja"><di:waypoint x="1255" y="310" /><di:waypoint x="1310" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="1272" y="292" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_art_nein_di" bpmnElement="Flow_art_nein"><di:waypoint x="1230" y="335" /><di:waypoint x="1230" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="1238" y="342" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_nachb_di" bpmnElement="Flow_nachb"><di:waypoint x="1180" y="410" /><di:waypoint x="790" y="410" /><di:waypoint x="790" y="335" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_zus_di" bpmnElement="Flow_zus"><di:waypoint x="1430" y="310" /><di:waypoint x="1470" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ausb_di" bpmnElement="Flow_ausb"><di:waypoint x="1570" y="310" /><di:waypoint x="1675" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_call_merge_di" bpmnElement="Flow_call_merge"><di:waypoint x="900" y="540" /><di:waypoint x="1700" y="540" /><di:waypoint x="1700" y="335" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_merge_ek_di" bpmnElement="Flow_merge_ek"><di:waypoint x="1725" y="310" /><di:waypoint x="1760" y="310" /><di:waypoint x="1760" y="700" /><di:waypoint x="1800" y="700" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ek_gw_di" bpmnElement="Flow_ek_gw"><di:waypoint x="1920" y="700" /><di:waypoint x="1985" y="700" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_end_ja_di" bpmnElement="Flow_end_ja"><di:waypoint x="2035" y="700" /><di:waypoint x="2090" y="700" /><di:waypoint x="2090" y="310" /><di:waypoint x="2150" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="2045" y="682" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_end_nein_di" bpmnElement="Flow_end_nein"><di:waypoint x="2010" y="675" /><di:waypoint x="2010" y="580" /><bpmndi:BPMNLabel><dc:Bounds x="2018" y="630" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_nach_loop_di" bpmnElement="Flow_nach_loop"><di:waypoint x="1950" y="540" /><di:waypoint x="1860" y="540" /><di:waypoint x="1860" y="660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ausl_di" bpmnElement="Flow_ausl"><di:waypoint x="2250" y="310" /><di:waypoint x="2300" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_vers_di" bpmnElement="Flow_vers"><di:waypoint x="2400" y="310" /><di:waypoint x="2462" y="310" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

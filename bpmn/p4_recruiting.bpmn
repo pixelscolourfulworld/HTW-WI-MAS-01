@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_p4_recruiting" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_p4_recruiting">
+    <bpmn:participant id="Participant_p4_recruiting" name="OrthoMade GmbH – Recruiting und Mitarbeitereinstellung" processRef="p4_recruiting" />
+  </bpmn:collaboration>
+  <bpmn:process id="p4_recruiting" name="P4 Recruiting und Mitarbeitereinstellung" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_p4_recruiting">
+      <bpmn:lane id="Lane_Bewerber" name="Bewerber">
+        <bpmn:flowNodeRef>Task_Einreichen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Nachreichen</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Personal" name="Personalabteilung">
+        <bpmn:flowNodeRef>Task_Ausschreibung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Vollst</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Vollst</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Vorauss</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Vorauss</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Einladen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_MA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Absage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Abgelehnt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Angebot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Angebot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Abgelehnt2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Einstellung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Eingestellt</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Fach" name="Zuständige Fachabteilung">
+        <bpmn:flowNodeRef>Start_Bedarf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Stelle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Gespraech</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Bewerten</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Entscheidung</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_GF" name="Geschäftsführung">
+        <bpmn:flowNodeRef>Task_Freigabe</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Bedarf" name="Personalbedarf entsteht"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_Stelle" name="Stelle und Anforderungen festlegen"><bpmn:extensionElements><camunda:formData><camunda:formField id="stelle" label="Zu besetzende Stelle" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Ausschreibung" name="Stellenausschreibung veröffentlichen"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Einreichen" name="Bewerbungsunterlagen einreichen"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Vollst" name="Unterlagen auf Vollständigkeit prüfen"><bpmn:extensionElements><camunda:formData><camunda:formField id="unterlagenVollstaendig" label="Unterlagen vollständig?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:incoming>Flow_loop</bpmn:incoming><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Vollst" name="Unterlagen vollständig?" default="Flow_g1_nein"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_g1_nein</bpmn:outgoing><bpmn:outgoing>Flow_g1_ja</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Nachreichen" name="Fehlende Unterlagen nachreichen"><bpmn:incoming>Flow_g1_nein</bpmn:incoming><bpmn:outgoing>Flow_loop</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Vorauss" name="Voraussetzungen prüfen"><bpmn:extensionElements><camunda:formData><camunda:formField id="voraussetzungenErfuellt" label="Voraussetzungen erfüllt?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_g1_ja</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Vorauss" name="Voraussetzungen erfüllt?" default="Flow_g2_nein"><bpmn:incoming>Flow_6</bpmn:incoming><bpmn:outgoing>Flow_g2_ja</bpmn:outgoing><bpmn:outgoing>Flow_g2_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Einladen" name="Zum Vorstellungsgespräch einladen"><bpmn:incoming>Flow_g2_ja</bpmn:incoming><bpmn:outgoing>Flow_9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_MA"><bpmn:incoming>Flow_g2_nein</bpmn:incoming><bpmn:incoming>Flow_g3_nein</bpmn:incoming><bpmn:outgoing>Flow_7</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Absage" name="Absage senden"><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:outgoing>Flow_8</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Abgelehnt" name="Bewerbung abgelehnt"><bpmn:incoming>Flow_8</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="Task_Gespraech" name="Vorstellungsgespräch führen"><bpmn:incoming>Flow_9</bpmn:incoming><bpmn:outgoing>Flow_10</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Bewerten" name="Qualifikation bewerten"><bpmn:extensionElements><camunda:formData><camunda:formField id="qualifikationPositiv" label="Qualifikation passt?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_10</bpmn:incoming><bpmn:outgoing>Flow_11</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Entscheidung" name="Positive Entscheidung?" default="Flow_g3_nein"><bpmn:incoming>Flow_11</bpmn:incoming><bpmn:outgoing>Flow_g3_ja</bpmn:outgoing><bpmn:outgoing>Flow_g3_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Freigabe" name="Einstellung freigeben"><bpmn:incoming>Flow_g3_ja</bpmn:incoming><bpmn:outgoing>Flow_12</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_Angebot" name="Vertragsangebot erstellen"><bpmn:extensionElements><camunda:formData><camunda:formField id="angebotAngenommen" label="Angebot vom Bewerber angenommen?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_12</bpmn:incoming><bpmn:outgoing>Flow_13</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Angebot" name="Angebot angenommen?" default="Flow_g4_nein"><bpmn:incoming>Flow_13</bpmn:incoming><bpmn:outgoing>Flow_g4_ja</bpmn:outgoing><bpmn:outgoing>Flow_g4_nein</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Abgelehnt2" name="Angebot nicht angenommen"><bpmn:incoming>Flow_g4_nein</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="Task_Einstellung" name="Einstellung vorbereiten"><bpmn:incoming>Flow_g4_ja</bpmn:incoming><bpmn:outgoing>Flow_14</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Eingestellt" name="Mitarbeiter eingestellt"><bpmn:incoming>Flow_14</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Bedarf" targetRef="Task_Stelle" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Stelle" targetRef="Task_Ausschreibung" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Ausschreibung" targetRef="Task_Einreichen" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Einreichen" targetRef="Task_Vollst" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Vollst" targetRef="Gateway_Vollst" />
+    <bpmn:sequenceFlow id="Flow_g1_nein" sourceRef="Gateway_Vollst" targetRef="Task_Nachreichen" name="nein" />
+    <bpmn:sequenceFlow id="Flow_loop" sourceRef="Task_Nachreichen" targetRef="Task_Vollst" />
+    <bpmn:sequenceFlow id="Flow_g1_ja" sourceRef="Gateway_Vollst" targetRef="Task_Vorauss" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${unterlagenVollstaendig == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Vorauss" targetRef="Gateway_Vorauss" />
+    <bpmn:sequenceFlow id="Flow_g2_ja" sourceRef="Gateway_Vorauss" targetRef="Task_Einladen" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${voraussetzungenErfuellt == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_g2_nein" sourceRef="Gateway_Vorauss" targetRef="Gateway_MA" name="nein" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_MA" targetRef="Task_Absage" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_Absage" targetRef="End_Abgelehnt" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_Einladen" targetRef="Task_Gespraech" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_Gespraech" targetRef="Task_Bewerten" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_Bewerten" targetRef="Gateway_Entscheidung" />
+    <bpmn:sequenceFlow id="Flow_g3_ja" sourceRef="Gateway_Entscheidung" targetRef="Task_Freigabe" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${qualifikationPositiv == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_g3_nein" sourceRef="Gateway_Entscheidung" targetRef="Gateway_MA" name="nein" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_Freigabe" targetRef="Task_Angebot" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Task_Angebot" targetRef="Gateway_Angebot" />
+    <bpmn:sequenceFlow id="Flow_g4_ja" sourceRef="Gateway_Angebot" targetRef="Task_Einstellung" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${angebotAngenommen == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_g4_nein" sourceRef="Gateway_Angebot" targetRef="End_Abgelehnt2" name="nein" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Task_Einstellung" targetRef="End_Eingestellt" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_p4_recruiting">
+    <bpmndi:BPMNPlane id="BPMNPlane_p4_recruiting" bpmnElement="Collaboration_p4_recruiting">
+      <bpmndi:BPMNShape id="Participant_p4_recruiting_di" bpmnElement="Participant_p4_recruiting" isHorizontal="true"><dc:Bounds x="160" y="80" width="2640" height="720" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Bewerber_di" bpmnElement="Lane_Bewerber" isHorizontal="true"><dc:Bounds x="190" y="80" width="2610" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Personal_di" bpmnElement="Lane_Personal" isHorizontal="true"><dc:Bounds x="190" y="240" width="2610" height="240" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Fach_di" bpmnElement="Lane_Fach" isHorizontal="true"><dc:Bounds x="190" y="480" width="2610" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_GF_di" bpmnElement="Lane_GF" isHorizontal="true"><dc:Bounds x="190" y="640" width="2610" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Bedarf_di" bpmnElement="Start_Bedarf"><dc:Bounds x="232" y="542" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="583" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Stelle_di" bpmnElement="Task_Stelle"><dc:Bounds x="320" y="520" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ausschreibung_di" bpmnElement="Task_Ausschreibung"><dc:Bounds x="480" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Einreichen_di" bpmnElement="Task_Einreichen"><dc:Bounds x="720" y="120" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Vollst_di" bpmnElement="Task_Vollst"><dc:Bounds x="890" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Vollst_di" bpmnElement="Gateway_Vollst" isMarkerVisible="true"><dc:Bounds x="1065" y="385" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1040" y="440" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Nachreichen_di" bpmnElement="Task_Nachreichen"><dc:Bounds x="1030" y="120" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Vorauss_di" bpmnElement="Task_Vorauss"><dc:Bounds x="1180" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Vorauss_di" bpmnElement="Gateway_Vorauss" isMarkerVisible="true"><dc:Bounds x="1355" y="385" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1330" y="440" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Einladen_di" bpmnElement="Task_Einladen"><dc:Bounds x="1470" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_MA_di" bpmnElement="Gateway_MA" isMarkerVisible="true"><dc:Bounds x="1355" y="295" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Absage_di" bpmnElement="Task_Absage"><dc:Bounds x="1480" y="280" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Abgelehnt_di" bpmnElement="End_Abgelehnt"><dc:Bounds x="1682" y="302" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1655" y="343" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Gespraech_di" bpmnElement="Task_Gespraech"><dc:Bounds x="1470" y="520" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Bewerten_di" bpmnElement="Task_Bewerten"><dc:Bounds x="1640" y="520" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Entscheidung_di" bpmnElement="Gateway_Entscheidung" isMarkerVisible="true"><dc:Bounds x="1805" y="535" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1780" y="590" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Freigabe_di" bpmnElement="Task_Freigabe"><dc:Bounds x="1980" y="680" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Angebot_di" bpmnElement="Task_Angebot"><dc:Bounds x="2200" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Angebot_di" bpmnElement="Gateway_Angebot" isMarkerVisible="true"><dc:Bounds x="2375" y="385" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2350" y="440" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Abgelehnt2_di" bpmnElement="End_Abgelehnt2"><dc:Bounds x="2382" y="302" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2355" y="262" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Einstellung_di" bpmnElement="Task_Einstellung"><dc:Bounds x="2490" y="370" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Eingestellt_di" bpmnElement="End_Eingestellt"><dc:Bounds x="2682" y="392" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2655" y="433" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="268" y="560" /><di:waypoint x="320" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="380" y="520" /><di:waypoint x="380" y="410" /><di:waypoint x="480" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="600" y="410" /><di:waypoint x="660" y="410" /><di:waypoint x="660" y="160" /><di:waypoint x="720" y="160" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="780" y="200" /><di:waypoint x="780" y="410" /><di:waypoint x="890" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="1010" y="410" /><di:waypoint x="1065" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g1_nein_di" bpmnElement="Flow_g1_nein"><di:waypoint x="1090" y="385" /><di:waypoint x="1090" y="200" /><bpmndi:BPMNLabel><dc:Bounds x="1098" y="300" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_loop_di" bpmnElement="Flow_loop"><di:waypoint x="1030" y="160" /><di:waypoint x="950" y="160" /><di:waypoint x="950" y="370" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g1_ja_di" bpmnElement="Flow_g1_ja"><di:waypoint x="1115" y="410" /><di:waypoint x="1180" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1135" y="392" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1300" y="410" /><di:waypoint x="1355" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g2_ja_di" bpmnElement="Flow_g2_ja"><di:waypoint x="1405" y="410" /><di:waypoint x="1470" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1420" y="392" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g2_nein_di" bpmnElement="Flow_g2_nein"><di:waypoint x="1380" y="385" /><di:waypoint x="1380" y="345" /><bpmndi:BPMNLabel><dc:Bounds x="1388" y="355" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1405" y="320" /><di:waypoint x="1480" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1600" y="320" /><di:waypoint x="1682" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1530" y="450" /><di:waypoint x="1530" y="520" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1590" y="560" /><di:waypoint x="1640" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1740" y="560" /><di:waypoint x="1805" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g3_ja_di" bpmnElement="Flow_g3_ja"><di:waypoint x="1855" y="560" /><di:waypoint x="1920" y="560" /><di:waypoint x="1920" y="720" /><di:waypoint x="1980" y="720" /><bpmndi:BPMNLabel><dc:Bounds x="1862" y="542" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g3_nein_di" bpmnElement="Flow_g3_nein"><di:waypoint x="1830" y="535" /><di:waypoint x="1830" y="255" /><di:waypoint x="1380" y="255" /><di:waypoint x="1380" y="295" /><bpmndi:BPMNLabel><dc:Bounds x="1838" y="400" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="2100" y="720" /><di:waypoint x="2150" y="720" /><di:waypoint x="2150" y="410" /><di:waypoint x="2200" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="2320" y="410" /><di:waypoint x="2375" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g4_ja_di" bpmnElement="Flow_g4_ja"><di:waypoint x="2425" y="410" /><di:waypoint x="2490" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="2425" y="392" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g4_nein_di" bpmnElement="Flow_g4_nein"><di:waypoint x="2400" y="385" /><di:waypoint x="2400" y="338" /><bpmndi:BPMNLabel><dc:Bounds x="2408" y="355" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="2610" y="410" /><di:waypoint x="2682" y="410" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
