@@ -1,0 +1,386 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="B2_Lagerbestand" this:B2_Lagerbestand.in_User="[&quot;demo&quot;]" this:B2_Lagerbestand.in_Passwort="[&quot;demo&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_User" Type="InArgument(x:String)" />
+    <x:Property Name="in_Passwort" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="B2 Lagerbestand pruefen" sap:VirtualizedContainerService.HintSize="1281,7127" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd2:DataTable" Name="dtLagerbestand" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="bWeiter" />
+      <Variable x:TypeArguments="x:String" Name="strDescription" />
+      <Variable x:TypeArguments="x:String" Name="strArtikel" />
+      <Variable x:TypeArguments="x:String" Name="strAuftragNr" />
+      <Variable x:TypeArguments="sd2:DataRow" Name="rowLager" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="intMenge" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="intBestand" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message B2 gestartet" sap:VirtualizedContainerService.HintSize="724,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;B2 Lagerbestand-Pruefung gestartet&quot;]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtLagerbestand]" DisplayName="Read Range Workbook (Lagerbestand)" sap:VirtualizedContainerService.HintSize="724,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[&quot;Lagerbestand&quot;]" WorkbookPath="[&quot;Data\Lagerbestand.xlsx&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Camunda Tasklist" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="724,6702" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" ScopeGuid="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="722,6507" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Login-Formular sichtbar?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="688,1308" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="3" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Login-Formular wird angezeigt" sap:VirtualizedContainerService.HintSize="650,737" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Benutzer eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_User]" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Passwort eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_Passwort]" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="jlLdUb55eE2CnjoKoQhuPw" DesignTimeRectangle="773, 523, 390, 34" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='password' /&gt;" Guid="7fa04c69-3eb5-4d81-c902-1b5d8e3f6a04" InformativeScreenshot="706327391440a3fd93386c1f6c48d8f0.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/MsR-aShrPUynl0HjtrKHPw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Anmelden klicken" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="5AkIctUafke9d7v9DuhVjg" DesignTimeRectangle="773, 572, 390, 46" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" Guid="80b15d7a-4fc6-4e92-da13-2c6e9f407b15" InformativeScreenshot="f8f6287238ab1f59259e77e4c7588652.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/kTT_o_sENk6UPpR_3Z1FyQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Bereits angemeldet - Login uebersprungen" sap:VirtualizedContainerService.HintSize="650,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message bereits angemeldet" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Bereits angemeldet, Login uebersprungen&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[bWeiter]" DisplayName="Solange Aufgabe Lagerbestand pruefen vorhanden" sap:VirtualizedContainerService.HintSize="688,5139" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="500">
+              <ui:InterruptibleWhile.Body>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="686,5017" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NCheckState DelayBefore="2" DisplayName="Aufgabe 'Lagerbestand pruefen' vorhanden?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,4957" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="5" Version="V5">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Aufgabe vorhanden" sap:VirtualizedContainerService.HintSize="650,4220" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <TryCatch DisplayName="Try Catch (pro Aufgabe)" sap:VirtualizedContainerService.HintSize="616,4160" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                          <TryCatch.Try>
+                            <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,3266" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName=" Aufgabe 'Lagerbestand pruefen' oeffnen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" DesignTimeRectangle="243, 408, 167, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='                 Lagerbestand prüfen               ' class='ng-binding' tag='A' /&gt;" Guid="71f2d48d-d598-4ace-9f50-885bb7c949fb" InformativeScreenshot="9e4fe341b5d5a6b49dba79b47933a3cc.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Claim (falls noetig)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="3" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bz_yeABekU2lA6BZzcH-Dw" DesignTimeRectangle="1877, 336, 36, 20" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Claim' tag='BUTTON' /&gt;" Guid="5a342ab4-9e84-47a8-8cea-369d978cc7a5" InformativeScreenshot="ab16015140de7254a4b2d8631988ac91.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/9FoB1izV80efq3MQFExvaw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="A3nGi6Ep3k23CzEQbuNztQ" DesignTimeRectangle="835, 371, 102, 37" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Description' class='ng-binding' tag='A' /&gt;" Guid="185664c5-c0ad-47f9-aa8d-bfd4436155d2" InformativeScreenshot="c6c58422e4a64ac19d393a1f0404e99e.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/5hNfiPTxdUiSFKHXlYNPJw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                              <uix:NGetText DisplayName="Description-Text lesen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,143" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" TextString="[strDescription]" Version="V5">
+                                <uix:NGetText.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="zpcpwVBS9U-H1voI9Fc2yw" DesignTimeRectangle="603, 438, 1310, 20" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='ng-binding' tag='DIV' /&gt;" Guid="ccec0c84-f519-4010-8271-72b3d857076f" InformativeScreenshot="17c455af21d8156366b082cff2c7e961.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/TxU-Nsdqg0ykn9705dNt3g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NGetText.Target>
+                              </uix:NGetText>
+                              <Assign DisplayName="Artikel per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strArtikel]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Artikel:\s*(.+?)\s*\|\s*Menge:").Groups(1).Value.Trim()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Menge per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[intMenge]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[CInt(System.Text.RegularExpressions.Regex.Match(strDescription, "Menge:\s*(\d+)").Groups(1).Value)]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Auftragsnummer per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strAuftragNr]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Auftrag:\s*(\S+)").Groups(1).Value]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Artikel in Lagerbestand suchen" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="sd2:DataRow">[rowLager]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="sd2:DataRow">[dtLagerbestand.AsEnumerable().FirstOrDefault(Function(r) r("produktTyp").ToString().Trim().Equals(strArtikel, StringComparison.OrdinalIgnoreCase))]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Bestand ermitteln" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[intBestand]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[If(rowLager Is Nothing, 0, CInt(rowLager("bestand")))]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <If Condition="[rowLager Is Nothing]" DisplayName="Artikel nicht gefunden?" sap:VirtualizedContainerService.HintSize="452,389" sap2010:WorkflowViewState.IdRef="If_1">
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:LogMessage DisplayName="Log Message Artikel unbekannt" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Artikel nicht im Lagerbestand gefunden: &quot; &amp; strArtikel &amp; &quot; (Bestand 0 angenommen)&quot;]" />
+                                  </Sequence>
+                                </If.Then>
+                              </If>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" DesignTimeRectangle="603, 371, 63, 37" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Form' class='ng-binding' tag='A' /&gt;" Guid="b2bbeedb-1d2a-4a67-b456-3da0c2b1de76" InformativeScreenshot="eec69acb19989d548f091b4753eb59c8.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                              <If Condition="[intBestand &gt;= intMenge]" DisplayName="Bestand ausreichend?" sap:VirtualizedContainerService.HintSize="452,663" sap2010:WorkflowViewState.IdRef="If_2">
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,246" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <uix:NCheck Action="Check" DisplayName="Checkbox lagerVerfuegbar setzen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,186" sap2010:WorkflowViewState.IdRef="NCheck_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                      <uix:NCheck.Target>
+                                        <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bdpFmwrJ_0-oFPqNE9Chdw" DesignTimeRectangle="603, 467, 13, 13" ElementType="CheckBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' class='form-control ng-untouched ng-valid ng-valid-cam-variable-type ng-not-empty ng-pristine' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="c9029cce-dd8f-4778-aac1-160abaf760e5" InformativeScreenshot="b5842a092eb86235817c91fb562ddf66.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/tQQS5BihNkqLJhjeSos1qA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                          <uix:TargetAnchorable.Anchors>
+                                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                              <uix:Target DesignTimeRectangle="603, 438, 221, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='       Ausreichend Bestand vorhanden?     ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Ausreichend Bestand vorhanden?' /&gt;" Guid="410b1325-5f4d-4157-957a-1e22ecbfcf22" SearchSteps="FuzzySelector" />
+                                            </scg:List>
+                                          </uix:TargetAnchorable.Anchors>
+                                        </uix:TargetAnchorable>
+                                      </uix:NCheck.Target>
+                                    </uix:NCheck>
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,246" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <uix:NCheck Action="Uncheck" DisplayName="Checkbox lagerVerfuegbar entfernen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,186" sap2010:WorkflowViewState.IdRef="NCheck_2" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                      <uix:NCheck.Target>
+                                        <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bdpFmwrJ_0-oFPqNE9Chdw" DesignTimeRectangle="603, 467, 13, 13" ElementType="CheckBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' class='form-control ng-untouched ng-valid ng-valid-cam-variable-type ng-not-empty ng-pristine' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="c9029cce-dd8f-4778-aac1-160abaf760e5" InformativeScreenshot="b5842a092eb86235817c91fb562ddf66.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/tQQS5BihNkqLJhjeSos1qA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                          <uix:TargetAnchorable.Anchors>
+                                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                              <uix:Target DesignTimeRectangle="603, 438, 221, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='       Ausreichend Bestand vorhanden?     ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Ausreichend Bestand vorhanden?' /&gt;" Guid="410b1325-5f4d-4157-957a-1e22ecbfcf22" SearchSteps="FuzzySelector" />
+                                            </scg:List>
+                                          </uix:TargetAnchorable.Anchors>
+                                        </uix:TargetAnchorable>
+                                      </uix:NCheck.Target>
+                                    </uix:NCheck>
+                                  </Sequence>
+                                </If.Else>
+                              </If>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Complete" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="-0dAAI9nxU-IlVRSQpipNA" DesignTimeRectangle="1826, 734, 87, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='       Complete     ' tag='BUTTON' type='submit' /&gt;" Guid="4822458d-4ed0-43fd-8751-f8468332f5ce" InformativeScreenshot="b86b02f59984d7b0de15429b7b861fe5.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/3_xMqeolpU29cx4H7jt7VQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                              <ui:LogMessage DisplayName="Log Message Aufgabe erledigt" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Auftrag &quot; &amp; strAuftragNr &amp; &quot;: &quot; &amp; strArtikel &amp; &quot;, Menge &quot; &amp; intMenge.ToString() &amp; &quot;, Bestand &quot; &amp; intBestand.ToString() &amp; &quot;, lagerVerfuegbar=&quot; &amp; (intBestand &gt;= intMenge).ToString()]" />
+                            </Sequence>
+                          </TryCatch.Try>
+                          <TryCatch.Catches>
+                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                              <ActivityAction x:TypeArguments="s:Exception">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,678" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Screenshot bei Fehler" FileName="[&quot;Fehler_B2_&quot; &amp; Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) &amp; &quot;.png&quot;]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,277" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5" />
+                                  <ui:LogMessage DisplayName="Log Message Fehler" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;Fehler bei Auftrag &quot; &amp; strAuftragNr &amp; &quot;: &quot; &amp; exception.Message &amp; &quot; - Schleife wird beendet&quot;]" />
+                                  <Assign DisplayName="Schleife beenden" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Boolean">[bWeiter]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </ActivityAction>
+                            </Catch>
+                          </TryCatch.Catches>
+                        </TryCatch>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Keine Aufgabe mehr" sap:VirtualizedContainerService.HintSize="650,401" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Schleife beenden" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[bWeiter]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:LogMessage DisplayName="Log Message keine Aufgabe mehr" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Keine Aufgabe 'Lagerbestand pruefen' mehr vorhanden, B2 beendet&quot;]" />
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="mXaoR6DEu0-5gA9o6HmB2Q" DesignTimeRectangle="243, 305, 167, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='                 Lagerbestand prüfen               ' class='ng-binding' tag='A' /&gt;" Guid="22b41b85-9768-45eb-9f5b-9b2cc6243744" InformativeScreenshot="b558c38f77b9ec77557a4a6d327e40f1.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/Lr4fJYj3G0GWjQaGU9r5pg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                </Sequence>
+              </ui:InterruptibleWhile.Body>
+            </ui:InterruptibleWhile>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Chrome" ContentHash="99dEDsEs00uQZe0Aos9PRw" InformativeScreenshot="2090d7074a6b5424bc047bcf2583eb25.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/HwTEfsINRkG6Q5moTedTww" Selector="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" Url="http://localhost:8080/camunda/app/tasklist/" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

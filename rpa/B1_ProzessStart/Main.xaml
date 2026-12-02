@@ -1,0 +1,333 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.in_User="[&quot;demo&quot;]" this:Main.in_Passwort="[&quot;demo&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_User" Type="InArgument(x:String)" />
+    <x:Property Name="in_Passwort" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1281,5314" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd2:DataTable" Name="dtBestellungen" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="688,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;B1 Auftrags-Starter gestartet&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtBestellungen]" DisplayName="Read Range Workbook (Bestellungen)" sap:VirtualizedContainerService.HintSize="688,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[&quot;Bestellungen&quot;]" WorkbookPath="[&quot;Data\Bestellungen.xlsx&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ReadRange>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Camunda Tasklist" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,4889" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" ScopeGuid="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="686,4694" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Login-Formular sichtbar?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,1308" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Timeout="3" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Login-Formular wird angezeigt" sap:VirtualizedContainerService.HintSize="650,737" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Benutzer eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[in_User]" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Passwort eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[in_Passwort]" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="jlLdUb55eE2CnjoKoQhuPw" DesignTimeRectangle="773, 523, 390, 34" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='password' /&gt;" Guid="c5ed328e-b14f-4c39-a194-4ed01744774e" InformativeScreenshot="706327391440a3fd93386c1f6c48d8f0.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/MsR-aShrPUynl0HjtrKHPw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Anmelden klicken" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="5AkIctUafke9d7v9DuhVjg" DesignTimeRectangle="773, 572, 390, 46" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" Guid="f0bd3718-6af3-4019-b1f6-5cd7aa993424" InformativeScreenshot="f8f6287238ab1f59259e77e4c7588652.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/kTT_o_sENk6UPpR_3Z1FyQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Bereits angemeldet - Login uebersprungen" sap:VirtualizedContainerService.HintSize="650,226" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message bereits angemeldet" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Bereits angemeldet, Login uebersprungen&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtBestellungen]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="652,3326" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+              <ui:ForEachRow.Body>
+                <ActivityAction x:TypeArguments="sd2:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,3153" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <TryCatch DisplayName="Try Catch (pro Bestellung)" sap:VirtualizedContainerService.HintSize="452,3093" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,2374" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Start process (oben rechts)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="ecbXvxTklkuzGC2MqhSbcw" DesignTimeRectangle="1665, 152, 112, 42" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='      Start process ' tag='A' /&gt;" Guid="625d7acb-67cc-47b5-9b01-8e6c9ec34c4f" InformativeScreenshot="1617134078cee317decd122ecc40f8df.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/JJCnhI1d1kqs19iQCtCbxA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Prozess 'P1 Auftrag und Bestellung' waehlen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="XBZCohkRMUqjzkGycBv4mg" DesignTimeRectangle="539, 367, 164, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='               P1 Auftrag und Bestellung             ' tag='A' /&gt;" Guid="0474377b-f718-4caf-b5ce-0f9fc6f0d390" InformativeScreenshot="cd4abdb18d10e627f2db09ea8ece1a3d.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/SUwtgbjrMUqI6BXPRHoqQg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Start im Dialog" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="adrHyDH3NECvE_BNsnkZkg" DesignTimeRectangle="1340, 403, 57, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='         Start       ' tag='BUTTON' type='submit' /&gt;" Guid="184dcc92-cb6e-40f5-bb22-938ee1d53b70" InformativeScreenshot="6666a7eb64426611befa4f4cc2004f20.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/AoUCD7KixUCL79JYzFN34Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="3" DisplayName="Neueste Aufgabe 'Kundendaten und Bestellung erfassen' oeffnen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="PcaQoUAi_U-Zms0wBtq2kg" DesignTimeRectangle="243, 305, 308, 23" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='*Kundendaten und Bestellung erfassen*' tag='A' /&gt;" Guid="d413acf0-c44b-4713-b362-b3879609fd9c" InformativeScreenshot="c3603da4c14841cddcd52f15a06355f4.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/BWl-_GM27UCn2aqxShJRjQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Claim (falls noetig)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Timeout="3" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bz_yeABekU2lA6BZzcH-Dw" DesignTimeRectangle="1877, 336, 36, 20" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Claim' tag='BUTTON' /&gt;" Guid="5a342ab4-9e84-47a8-8cea-369d978cc7a5" InformativeScreenshot="ab16015140de7254a4b2d8631988ac91.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/9FoB1izV80efq3MQFExvaw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NTypeInto ActivateBefore="True" DelayBefore="1" DisplayName="Feld kundeId" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;kundeId&quot;).ToString]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="V-kB1YqfB0qEu-F2TQq_Pw" DesignTimeRectangle="603, 463, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='kundeId' tag='INPUT' type='text' class='form-control ng-pristine ng-valid ng-valid-cam-variable-type ng-empty ng-touched' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="af2c8ab8-1970-4b7b-b36b-5855b632b0e9" InformativeScreenshot="c2a9264832b4049f6347a408acaf27c5.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/y3cT1znurEq_FBOox7_2Vg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target DesignTimeRectangle="603, 438, 72, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='       Kunden-ID     ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Kunden-ID' /&gt;" Guid="e663dfca-afdd-4cbe-a3ca-6bde8c2766cf" SearchSteps="FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld auftragNr" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;auftragNr&quot;).ToString]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="AYTDiIXwZ0uqgtuQ9Obwyw" DesignTimeRectangle="603, 537, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='auftragNr' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="4dd650fc-60fd-4bfd-b501-f67ff4041944" InformativeScreenshot="b7cd3175f7123ce2edba289aef86e5a9.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/q9zlrcktTECvOIHJuQuMPw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target DesignTimeRectangle="603, 512, 112, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Auftragsnummer     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Auftragsnummer' /&gt;" Guid="000b44e3-623b-498a-860b-bed078164409" SearchSteps="FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld produktTyp" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;produktTyp&quot;).ToString]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="VgezVf7XC02bxwZLjXXUEA" DesignTimeRectangle="603, 611, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='produktTyp' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="ce93340a-7d82-4c56-a10a-90b427da0a4a" InformativeScreenshot="8d1970a75249837a1e6ea969d074f33f.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/qpafk1Jt5UqcCy2tuKxUnQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target DesignTimeRectangle="603, 586, 181, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Produkt / Produktkategorie     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Produkt / Produktkategorie' /&gt;" Guid="48079dcd-251b-4497-ad81-532c068f8134" SearchSteps="FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld bestellmenge" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_6" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CInt(CurrentRow(&quot;bestellmenge&quot;)).ToString]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="LUTnFW5hIkW2SbRDT6qZEA" DesignTimeRectangle="603, 685, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='bestellmenge' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="a891ece3-1bfd-457e-922e-765554349dfd" InformativeScreenshot="af0ffa97c28cd4ae35153441be0702bc.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/cx1bzgb0D0uAmLfuAr7X9A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target DesignTimeRectangle="603, 660, 90, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Bestellmenge     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Bestellmenge' /&gt;" Guid="5b187410-ad8d-4c80-8cb3-9460289f9c5f" SearchSteps="FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                          </uix:NTypeInto>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Complete" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="-0dAAI9nxU-IlVRSQpipNA" DesignTimeRectangle="1826, 734, 87, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='       Complete     ' tag='BUTTON' type='submit' /&gt;" Guid="4822458d-4ed0-43fd-8751-f8468332f5ce" InformativeScreenshot="b86b02f59984d7b0de15429b7b861fe5.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/3_xMqeolpU29cx4H7jt7VQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <ui:LogMessage DisplayName="Log Message Instanz gestartet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Instanz &quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot; gestartet&quot;]" />
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,503" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Screenshot bei Fehler" FileName="[&quot;Fehler_&quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot;.png&quot;]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,277" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5" />
+                              <ui:LogMessage DisplayName="Log Message Fehler" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;Fehler bei Auftrag &quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot;: &quot; &amp; exception.Message]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEachRow.Body>
+            </ui:ForEachRow>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Chrome" ContentHash="99dEDsEs00uQZe0Aos9PRw" IconBase64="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" InformativeScreenshot="2090d7074a6b5424bc047bcf2583eb25.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/HwTEfsINRkG6Q5moTedTww" Selector="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" Url="http://localhost:8080/camunda/app/tasklist/" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

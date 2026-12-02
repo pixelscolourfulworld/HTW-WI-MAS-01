@@ -1,0 +1,33 @@
+{
+  "DisplayName": "Main",
+  "Tooltip": null,
+  "HelpLink": null,
+  "Color": null,
+  "OriginalIconFileName": null,
+  "Arguments": [
+    {
+      "Name": "in_User",
+      "DisplayName": "in_User",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "\"demo\"",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_Passwort",
+      "DisplayName": "in_Passwort",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "\"demo\"",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    }
+  ]
+}

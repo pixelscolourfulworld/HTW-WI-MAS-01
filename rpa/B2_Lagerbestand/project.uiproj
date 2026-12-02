@@ -1,0 +1,6 @@
+{
+  "Name": "B2_Lagerbestand",
+  "ProjectType": "Process",
+  "Description": "Leerer Prozess",
+  "MainFile": "Main.xaml"
+}

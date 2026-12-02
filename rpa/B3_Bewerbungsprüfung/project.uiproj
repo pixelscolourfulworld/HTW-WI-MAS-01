@@ -1,0 +1,6 @@
+{
+  "Name": "B3_Bewerbungsprüfung",
+  "ProjectType": "Process",
+  "Description": "Leerer Prozess",
+  "MainFile": "Main.xaml"
+}

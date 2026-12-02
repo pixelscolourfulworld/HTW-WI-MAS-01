@@ -1,0 +1,11 @@
+kundeId;auftragNr;produktTyp;bestellmenge
+K001;A-1001;Standard Schreibtisch;2
+K002;A-1002;Standard Stuhl;5
+K003;A-1003;Standard Regal;3
+K004;A-1004;Standard Lampe;10
+K005;A-1005;Standard Schreibtisch;500
+K006;A-1006;Standard Stuhl;1000
+K007;A-1007;Massanfertigung Schrank;1
+K008;A-1008;Massanfertigung Tisch;2
+K009;A-1009;Massanfertigung Regal;1
+K010;A-1010;Massanfertigung Sideboard;3
