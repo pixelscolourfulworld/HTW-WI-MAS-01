@@ -2,12 +2,12 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_p3_service" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
   <bpmn:collaboration id="Collaboration_p3_service">
     <bpmn:participant id="Participant_p3_service" name="OrthoMade GmbH – Service" processRef="p3_service" />
+    <bpmn:participant id="Participant_Kunde" name="Geschäftskunde" />
+    <bpmn:messageFlow id="Msg_1" name="Serviceanfrage" sourceRef="Participant_Kunde" targetRef="Task_Erfassen" />
+    <bpmn:messageFlow id="Msg_2" name="Information zum Ergebnis" sourceRef="Task_Informieren" targetRef="Participant_Kunde" />
   </bpmn:collaboration>
   <bpmn:process id="p3_service" name="P3 Service" isExecutable="true">
     <bpmn:laneSet id="LaneSet_p3_service">
-      <bpmn:lane id="Lane_Kunde" name="Geschäftskunde">
-        <bpmn:flowNodeRef>Start_Anfrage</bpmn:flowNodeRef>
-      </bpmn:lane>
       <bpmn:lane id="Lane_QK" name="Qualitätskontrolle">
         <bpmn:flowNodeRef>Task_Problem</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Ber</bpmn:flowNodeRef>
@@ -18,6 +18,7 @@
         <bpmn:flowNodeRef>Task_Erneut</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Service" name="Kundenservice">
+        <bpmn:flowNodeRef>Start_Anfrage</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Erfassen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_M0</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Art</bpmn:flowNodeRef>
@@ -34,8 +35,8 @@
         <bpmn:flowNodeRef>Task_Umsetzen</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="Start_Anfrage" name="Serviceanfrage gemeldet"><bpmn:extensionElements><camunda:formData><camunda:formField id="kundeId" label="Kunden-ID" type="string" /><camunda:formField id="auftragNr" label="Auftragsnummer" type="string" /><camunda:formField id="anliegen" label="Beschreibung des Anliegens" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:userTask id="Task_Erfassen" name="Anliegen erfassen"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:startEvent id="Start_Anfrage" name="Serviceanfrage geht ein"><bpmn:extensionElements><camunda:formData><camunda:formField id="kundeId" label="Kunden-ID" type="string" /><camunda:formField id="auftragNr" label="Auftragsnummer" type="string" /><camunda:formField id="anliegen" label="Beschreibung des Anliegens" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_Erfassen" name="Anliegen entgegennehmen und erfassen"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="Gateway_M0"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:incoming>Flow_erneut_loop</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:userTask id="Task_Art" name="Art der Anfrage bestimmen"><bpmn:extensionElements><camunda:formData><camunda:formField id="anfrageArt" label="Art (allgemein / technisch / reklamation)" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="Gateway_Art" name="Art der Anfrage?" default="Flow_rekl"><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:outgoing>Flow_allg</bpmn:outgoing><bpmn:outgoing>Flow_tech</bpmn:outgoing><bpmn:outgoing>Flow_rekl</bpmn:outgoing></bpmn:exclusiveGateway>
@@ -80,54 +81,56 @@
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_p3_service">
     <bpmndi:BPMNPlane id="BPMNPlane_p3_service" bpmnElement="Collaboration_p3_service">
-      <bpmndi:BPMNShape id="Participant_p3_service_di" bpmnElement="Participant_p3_service" isHorizontal="true"><dc:Bounds x="160" y="80" width="2260" height="700" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Kunde_di" bpmnElement="Lane_Kunde" isHorizontal="true"><dc:Bounds x="190" y="80" width="2230" height="160" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QK_di" bpmnElement="Lane_QK" isHorizontal="true"><dc:Bounds x="190" y="240" width="2230" height="220" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Service_di" bpmnElement="Lane_Service" isHorizontal="true"><dc:Bounds x="190" y="460" width="2230" height="160" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Technik_di" bpmnElement="Lane_Technik" isHorizontal="true"><dc:Bounds x="190" y="620" width="2230" height="160" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_Anfrage_di" bpmnElement="Start_Anfrage"><dc:Bounds x="232" y="142" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="272" y="142" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen"><dc:Bounds x="330" y="500" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_M0_di" bpmnElement="Gateway_M0" isMarkerVisible="true"><dc:Bounds x="505" y="515" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Art_di" bpmnElement="Task_Art"><dc:Bounds x="600" y="500" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Art_di" bpmnElement="Gateway_Art" isMarkerVisible="true"><dc:Bounds x="775" y="515" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="725" y="478" width="70" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Frage_di" bpmnElement="Task_Frage"><dc:Bounds x="900" y="500" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Analyse_di" bpmnElement="Task_Analyse"><dc:Bounds x="900" y="660" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Umsetzen_di" bpmnElement="Task_Umsetzen"><dc:Bounds x="1070" y="660" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Problem_di" bpmnElement="Task_Problem"><dc:Bounds x="900" y="270" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Ber_di" bpmnElement="Gateway_Ber" isMarkerVisible="true"><dc:Bounds x="1085" y="285" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1060" y="252" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Loesung_di" bpmnElement="Task_Loesung"><dc:Bounds x="1200" y="270" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Nachbearbeitung_di" bpmnElement="Task_Nachbearbeitung"><dc:Bounds x="1330" y="270" width="140" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Ablehnung_di" bpmnElement="Task_Ablehnung"><dc:Bounds x="1060" y="370" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="1475" y="515" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Ergebnis_di" bpmnElement="Task_Ergebnis"><dc:Bounds x="1640" y="370" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Informieren_di" bpmnElement="Task_Informieren"><dc:Bounds x="1840" y="500" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Geloest_di" bpmnElement="Gateway_Geloest" isMarkerVisible="true"><dc:Bounds x="2015" y="515" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1990" y="570" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Erneut_di" bpmnElement="Task_Erneut"><dc:Bounds x="1980" y="370" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Dokumentieren_di" bpmnElement="Task_Dokumentieren"><dc:Bounds x="2120" y="500" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_Service_di" bpmnElement="End_Service"><dc:Bounds x="2302" y="522" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2275" y="563" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="250" y="178" /><di:waypoint x="250" y="540" /><di:waypoint x="330" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="450" y="540" /><di:waypoint x="505" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="555" y="540" /><di:waypoint x="600" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="720" y="540" /><di:waypoint x="775" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_allg_di" bpmnElement="Flow_allg"><di:waypoint x="825" y="540" /><di:waypoint x="900" y="540" /><bpmndi:BPMNLabel><dc:Bounds x="832" y="522" width="55" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_tech_di" bpmnElement="Flow_tech"><di:waypoint x="800" y="565" /><di:waypoint x="800" y="700" /><di:waypoint x="900" y="700" /><bpmndi:BPMNLabel><dc:Bounds x="808" y="640" width="55" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_rekl_di" bpmnElement="Flow_rekl"><di:waypoint x="800" y="515" /><di:waypoint x="800" y="310" /><di:waypoint x="900" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="808" y="485" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_frage_merge_di" bpmnElement="Flow_frage_merge"><di:waypoint x="1020" y="540" /><di:waypoint x="1475" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_analyse_di" bpmnElement="Flow_analyse"><di:waypoint x="1020" y="700" /><di:waypoint x="1070" y="700" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_umsetzen_merge_di" bpmnElement="Flow_umsetzen_merge"><di:waypoint x="1190" y="700" /><di:waypoint x="1500" y="700" /><di:waypoint x="1500" y="565" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_problem_ber_di" bpmnElement="Flow_problem_ber"><di:waypoint x="1020" y="310" /><di:waypoint x="1085" y="310" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ber_ja_di" bpmnElement="Flow_ber_ja"><di:waypoint x="1135" y="310" /><di:waypoint x="1200" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="1148" y="292" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ber_nein_di" bpmnElement="Flow_ber_nein"><di:waypoint x="1110" y="335" /><di:waypoint x="1110" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="1118" y="340" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_loesung_di" bpmnElement="Flow_loesung"><di:waypoint x="1300" y="310" /><di:waypoint x="1330" y="310" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_nach_merge_di" bpmnElement="Flow_nach_merge"><di:waypoint x="1470" y="310" /><di:waypoint x="1500" y="310" /><di:waypoint x="1500" y="515" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_abl_merge_di" bpmnElement="Flow_abl_merge"><di:waypoint x="1160" y="410" /><di:waypoint x="1500" y="410" /><di:waypoint x="1500" y="515" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_merge_ergebnis_di" bpmnElement="Flow_merge_ergebnis"><di:waypoint x="1525" y="540" /><di:waypoint x="1580" y="540" /><di:waypoint x="1580" y="410" /><di:waypoint x="1640" y="410" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ergebnis_info_di" bpmnElement="Flow_ergebnis_info"><di:waypoint x="1760" y="410" /><di:waypoint x="1800" y="410" /><di:waypoint x="1800" y="540" /><di:waypoint x="1840" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_info_gel_di" bpmnElement="Flow_info_gel"><di:waypoint x="1960" y="540" /><di:waypoint x="2015" y="540" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_gel_ja_di" bpmnElement="Flow_gel_ja"><di:waypoint x="2065" y="540" /><di:waypoint x="2120" y="540" /><bpmndi:BPMNLabel><dc:Bounds x="2072" y="522" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_gel_nein_di" bpmnElement="Flow_gel_nein"><di:waypoint x="2040" y="515" /><di:waypoint x="2040" y="450" /><bpmndi:BPMNLabel><dc:Bounds x="2048" y="470" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_erneut_loop_di" bpmnElement="Flow_erneut_loop"><di:waypoint x="2040" y="370" /><di:waypoint x="2040" y="200" /><di:waypoint x="530" y="200" /><di:waypoint x="530" y="515" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_dok_di" bpmnElement="Flow_dok"><di:waypoint x="2240" y="540" /><di:waypoint x="2302" y="540" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_p3_service_di" bpmnElement="Participant_p3_service" isHorizontal="true"><dc:Bounds x="160" y="200" width="2260" height="540" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_QK_di" bpmnElement="Lane_QK" isHorizontal="true"><dc:Bounds x="190" y="200" width="2230" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Service_di" bpmnElement="Lane_Service" isHorizontal="true"><dc:Bounds x="190" y="420" width="2230" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Technik_di" bpmnElement="Lane_Technik" isHorizontal="true"><dc:Bounds x="190" y="580" width="2230" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Anfrage_di" bpmnElement="Start_Anfrage"><dc:Bounds x="232" y="482" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="523" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen"><dc:Bounds x="330" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_M0_di" bpmnElement="Gateway_M0" isMarkerVisible="true"><dc:Bounds x="505" y="475" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Art_di" bpmnElement="Task_Art"><dc:Bounds x="600" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Art_di" bpmnElement="Gateway_Art" isMarkerVisible="true"><dc:Bounds x="775" y="475" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="725" y="438" width="70" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Frage_di" bpmnElement="Task_Frage"><dc:Bounds x="900" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Analyse_di" bpmnElement="Task_Analyse"><dc:Bounds x="900" y="620" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Umsetzen_di" bpmnElement="Task_Umsetzen"><dc:Bounds x="1070" y="620" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Problem_di" bpmnElement="Task_Problem"><dc:Bounds x="900" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Ber_di" bpmnElement="Gateway_Ber" isMarkerVisible="true"><dc:Bounds x="1085" y="245" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1060" y="212" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Loesung_di" bpmnElement="Task_Loesung"><dc:Bounds x="1200" y="230" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Nachbearbeitung_di" bpmnElement="Task_Nachbearbeitung"><dc:Bounds x="1325" y="230" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ablehnung_di" bpmnElement="Task_Ablehnung"><dc:Bounds x="1060" y="330" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="1475" y="475" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ergebnis_di" bpmnElement="Task_Ergebnis"><dc:Bounds x="1640" y="330" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Informieren_di" bpmnElement="Task_Informieren"><dc:Bounds x="1840" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Geloest_di" bpmnElement="Gateway_Geloest" isMarkerVisible="true"><dc:Bounds x="2015" y="475" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1990" y="530" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Erneut_di" bpmnElement="Task_Erneut"><dc:Bounds x="1980" y="330" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Dokumentieren_di" bpmnElement="Task_Dokumentieren"><dc:Bounds x="2120" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Service_di" bpmnElement="End_Service"><dc:Bounds x="2302" y="482" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2275" y="523" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="268" y="500" /><di:waypoint x="330" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="450" y="500" /><di:waypoint x="505" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="555" y="500" /><di:waypoint x="600" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="720" y="500" /><di:waypoint x="775" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_allg_di" bpmnElement="Flow_allg"><di:waypoint x="825" y="500" /><di:waypoint x="900" y="500" /><bpmndi:BPMNLabel><dc:Bounds x="832" y="482" width="55" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_tech_di" bpmnElement="Flow_tech"><di:waypoint x="800" y="525" /><di:waypoint x="800" y="660" /><di:waypoint x="900" y="660" /><bpmndi:BPMNLabel><dc:Bounds x="808" y="600" width="55" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_rekl_di" bpmnElement="Flow_rekl"><di:waypoint x="800" y="475" /><di:waypoint x="800" y="270" /><di:waypoint x="900" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="808" y="445" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_frage_merge_di" bpmnElement="Flow_frage_merge"><di:waypoint x="1020" y="500" /><di:waypoint x="1475" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_analyse_di" bpmnElement="Flow_analyse"><di:waypoint x="1020" y="660" /><di:waypoint x="1070" y="660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_umsetzen_merge_di" bpmnElement="Flow_umsetzen_merge"><di:waypoint x="1190" y="660" /><di:waypoint x="1500" y="660" /><di:waypoint x="1500" y="525" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_problem_ber_di" bpmnElement="Flow_problem_ber"><di:waypoint x="1020" y="270" /><di:waypoint x="1085" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ber_ja_di" bpmnElement="Flow_ber_ja"><di:waypoint x="1135" y="270" /><di:waypoint x="1200" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="1148" y="252" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ber_nein_di" bpmnElement="Flow_ber_nein"><di:waypoint x="1110" y="295" /><di:waypoint x="1110" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="1118" y="300" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_loesung_di" bpmnElement="Flow_loesung"><di:waypoint x="1300" y="270" /><di:waypoint x="1325" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_nach_merge_di" bpmnElement="Flow_nach_merge"><di:waypoint x="1485" y="270" /><di:waypoint x="1500" y="270" /><di:waypoint x="1500" y="475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_abl_merge_di" bpmnElement="Flow_abl_merge"><di:waypoint x="1160" y="370" /><di:waypoint x="1500" y="370" /><di:waypoint x="1500" y="475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_merge_ergebnis_di" bpmnElement="Flow_merge_ergebnis"><di:waypoint x="1525" y="500" /><di:waypoint x="1580" y="500" /><di:waypoint x="1580" y="370" /><di:waypoint x="1640" y="370" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ergebnis_info_di" bpmnElement="Flow_ergebnis_info"><di:waypoint x="1760" y="370" /><di:waypoint x="1800" y="370" /><di:waypoint x="1800" y="500" /><di:waypoint x="1840" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_info_gel_di" bpmnElement="Flow_info_gel"><di:waypoint x="1960" y="500" /><di:waypoint x="2015" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_gel_ja_di" bpmnElement="Flow_gel_ja"><di:waypoint x="2065" y="500" /><di:waypoint x="2120" y="500" /><bpmndi:BPMNLabel><dc:Bounds x="2072" y="482" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_gel_nein_di" bpmnElement="Flow_gel_nein"><di:waypoint x="2040" y="475" /><di:waypoint x="2040" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="2048" y="430" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_erneut_loop_di" bpmnElement="Flow_erneut_loop"><di:waypoint x="2040" y="330" /><di:waypoint x="2040" y="214" /><di:waypoint x="530" y="214" /><di:waypoint x="530" y="475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_dok_di" bpmnElement="Flow_dok"><di:waypoint x="2240" y="500" /><di:waypoint x="2302" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Kunde_di" bpmnElement="Participant_Kunde" isHorizontal="true"><dc:Bounds x="160" y="80" width="2260" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1"><di:waypoint x="390" y="140" /><di:waypoint x="390" y="460" /><bpmndi:BPMNLabel><dc:Bounds x="398" y="160" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2"><di:waypoint x="1900" y="460" /><di:waypoint x="1900" y="140" /><bpmndi:BPMNLabel><dc:Bounds x="1908" y="160" width="140" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>
