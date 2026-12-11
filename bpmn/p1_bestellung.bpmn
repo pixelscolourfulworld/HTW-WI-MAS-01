@@ -1,31 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_p1_bestellung" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
-  <bpmn:collaboration id="Collaboration_p1_bestellung">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_p1_bestellung" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="collaboration_p1_bestellung">
+    <bpmn:extensionElements />
     <bpmn:participant id="Participant_p1_bestellung" name="OrthoMade GmbH – Auftrag und Bestellung" processRef="p1_bestellung" />
     <bpmn:participant id="Participant_Kunde" name="Geschäftskunde" />
-    <bpmn:messageFlow id="Msg_1" name="Bestellung" sourceRef="Participant_Kunde" targetRef="Task_Erfassen" />
+    <bpmn:participant id="Participant_036qbwn" name="Auftragsbearbeitung" />
     <bpmn:messageFlow id="Msg_2" name="Nachforderung" sourceRef="Task_Kontaktieren" targetRef="Participant_Kunde" />
     <bpmn:messageFlow id="Msg_3" name="Nachgereichte Angaben" sourceRef="Participant_Kunde" targetRef="Task_Nachgereicht" />
     <bpmn:messageFlow id="Msg_4" name="Auftragsbestätigung" sourceRef="Task_Mail" targetRef="Participant_Kunde" />
+    <bpmn:messageFlow id="Flow_1ee6ojw" name="Bestellung" sourceRef="Participant_Kunde" targetRef="Start_Bestellung" />
+    <bpmn:messageFlow id="Flow_0042vwi" sourceRef="Task_Liefern" targetRef="Participant_036qbwn" />
   </bpmn:collaboration>
-  <bpmn:process id="p1_bestellung" name="P1 Auftrag und Bestellung" isExecutable="true">
+  <bpmn:process id="p1_bestellung" name="P1 Auftrag und Bestellung" isExecutable="true" camunda:historyTimeToLive="100">
     <bpmn:laneSet id="LaneSet_p1_bestellung">
       <bpmn:lane id="Lane_Vertrieb" name="Vertriebsabteilung">
-        <bpmn:flowNodeRef>Start_Bestellung</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Erfassen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_PruefenVollst</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Vollst</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_Kontaktieren</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_Nachgereicht</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Typ</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Call_Datenpruefung</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Preis</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Merge</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Freigabe</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Mail</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_Typ2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Nachgereicht</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Kontaktieren</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Liefern</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Standard</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_Bestellung</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Lager" name="Lagerverwaltung">
         <bpmn:flowNodeRef>Task_Lager</bpmn:flowNodeRef>
@@ -33,111 +35,377 @@
         <bpmn:flowNodeRef>Task_Klaeren</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Reservieren</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Fertigung" name="Fertigungsabteilung">
-        <bpmn:flowNodeRef>Task_AnFertigung</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_Fertigung</bpmn:flowNodeRef>
-      </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="Start_Bestellung" name="Bestellung geht ein"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:userTask id="Task_Erfassen" name="Bestellung entgegennehmen und erfassen"><bpmn:extensionElements><camunda:formData><camunda:formField id="kundeId" label="Kunden-ID" type="string" /><camunda:formField id="auftragNr" label="Auftragsnummer" type="string" /><camunda:formField id="produktTyp" label="Produkt / Produktkategorie" type="string" /><camunda:formField id="bestellmenge" label="Bestellmenge" type="long" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="Task_PruefenVollst" name="Vollständigkeit der Angaben prüfen"><bpmn:extensionElements><camunda:formData><camunda:formField id="angabenVollstaendig" label="Angaben vollständig?" type="boolean" /><camunda:formField id="istMassanfertigung" label="Patientenindividuelle Maßanfertigung?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:incoming>Flow_nach_pruef</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_Vollst" name="Angaben vollständig?" default="Flow_nein_vollst"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_nein_vollst</bpmn:outgoing><bpmn:outgoing>Flow_ja_vollst</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="Task_Kontaktieren" name="Kunde kontaktieren und Angaben nachfordern"><bpmn:incoming>Flow_nein_vollst</bpmn:incoming><bpmn:outgoing>Flow_kontakt_nach</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="Task_Nachgereicht" name="Nachgereichte Angaben entgegennehmen"><bpmn:incoming>Flow_kontakt_nach</bpmn:incoming><bpmn:outgoing>Flow_nach_pruef</bpmn:outgoing></bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_Typ" name="Maßanfertigung?" default="Flow_typ_std"><bpmn:incoming>Flow_ja_vollst</bpmn:incoming><bpmn:outgoing>Flow_typ_mass</bpmn:outgoing><bpmn:outgoing>Flow_typ_std</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:callActivity id="Call_Datenpruefung" name="Patientendaten und 3D-Scan prüfen" calledElement="sub_datenpruefung_3d" camunda:calledElementBinding="latest"><bpmn:extensionElements><camunda:in source="kundeId" target="kundeId" /><camunda:in source="auftragNr" target="auftragNr" /><camunda:in source="produktTyp" target="produktTyp" /><camunda:in source="istMassanfertigung" target="istMassanfertigung" /><camunda:out source="patientendatenVollstaendig" target="patientendatenVollstaendig" /></bpmn:extensionElements><bpmn:incoming>Flow_typ_mass</bpmn:incoming><bpmn:outgoing>Flow_call_preis</bpmn:outgoing></bpmn:callActivity>
-    <bpmn:userTask id="Task_Preis" name="Angebotspreis kalkulieren"><bpmn:extensionElements><camunda:formData><camunda:formField id="angebotspreis" label="Angebotspreis (EUR)" type="string" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_call_preis</bpmn:incoming><bpmn:outgoing>Flow_preis_merge</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="Task_Lager" name="Lagerbestand prüfen"><bpmn:extensionElements><camunda:formData><camunda:formField id="lagerVerfuegbar" label="Ausreichend Bestand vorhanden?" type="boolean" /></camunda:formData></bpmn:extensionElements><bpmn:incoming>Flow_typ_std</bpmn:incoming><bpmn:incoming>Flow_klaeren_loop</bpmn:incoming><bpmn:outgoing>Flow_lager_verf</bpmn:outgoing></bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_Verf" name="Verfügbar?" default="Flow_verf_nein"><bpmn:incoming>Flow_lager_verf</bpmn:incoming><bpmn:outgoing>Flow_verf_ja</bpmn:outgoing><bpmn:outgoing>Flow_verf_nein</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="Task_Klaeren" name="Verfügbarkeit klären"><bpmn:incoming>Flow_verf_nein</bpmn:incoming><bpmn:outgoing>Flow_klaeren_loop</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="Task_Reservieren" name="Bestand reservieren"><bpmn:incoming>Flow_verf_ja</bpmn:incoming><bpmn:outgoing>Flow_reservieren_merge</bpmn:outgoing></bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_Merge"><bpmn:incoming>Flow_preis_merge</bpmn:incoming><bpmn:incoming>Flow_reservieren_merge</bpmn:incoming><bpmn:outgoing>Flow_merge_freigabe</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="Task_Freigabe" name="Auftrag bestätigen und freigeben"><bpmn:incoming>Flow_merge_freigabe</bpmn:incoming><bpmn:outgoing>Flow_freigabe_mail</bpmn:outgoing></bpmn:userTask>
-    <bpmn:sendTask id="Task_Mail" name="Bestätigung per E-Mail senden"><bpmn:incoming>Flow_freigabe_mail</bpmn:incoming><bpmn:outgoing>Flow_mail_typ2</bpmn:outgoing></bpmn:sendTask>
-    <bpmn:exclusiveGateway id="Gateway_Typ2" name="Maßanfertigung?" default="Flow_typ2_std"><bpmn:incoming>Flow_mail_typ2</bpmn:incoming><bpmn:outgoing>Flow_typ2_std</bpmn:outgoing><bpmn:outgoing>Flow_typ2_mass</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="Task_Liefern" name="Lieferung vorbereiten"><bpmn:incoming>Flow_typ2_std</bpmn:incoming><bpmn:outgoing>Flow_liefern_end</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="Task_AnFertigung" name="Auftrag an Fertigung weiterleiten"><bpmn:incoming>Flow_typ2_mass</bpmn:incoming><bpmn:outgoing>Flow_fertigung_end</bpmn:outgoing></bpmn:userTask>
-    <bpmn:endEvent id="End_Standard" name="Standardauftrag lieferbereit"><bpmn:incoming>Flow_liefern_end</bpmn:incoming></bpmn:endEvent>
-    <bpmn:endEvent id="End_Fertigung" name="Auftrag an Fertigung übergeben"><bpmn:incoming>Flow_fertigung_end</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="Task_Erfassen" name="Bestellung entgegennehmen und erfassen">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="kundeId" label="Kunden-ID" type="string" />
+          <camunda:formField id="auftragNr" label="Auftragsnummer" type="string" />
+          <camunda:formField id="produktTyp" label="Produkt / Produktkategorie" type="string" />
+          <camunda:formField id="bestellmenge" label="Bestellmenge" type="long" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_PruefenVollst" name="Vollständigkeit der Angaben prüfen">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="angabenVollstaendig" label="Angaben vollständig?" type="boolean" />
+          <camunda:formField id="istMassanfertigung" label="Patientenindividuelle Maßanfertigung?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_nach_pruef</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Vollst" name="Angaben vollständig?" default="Flow_nein_vollst">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_nein_vollst</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ja_vollst</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_Typ" name="Maßanfertigung?" default="Flow_typ_std">
+      <bpmn:incoming>Flow_ja_vollst</bpmn:incoming>
+      <bpmn:outgoing>Flow_typ_mass</bpmn:outgoing>
+      <bpmn:outgoing>Flow_typ_std</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Datenpruefung" name="Patientendaten und 3D-Scan prüfen" calledElement="sub_datenpruefung_3d">
+      <bpmn:extensionElements>
+        <camunda:in source="kundeId" target="kundeId" />
+        <camunda:in source="auftragNr" target="auftragNr" />
+        <camunda:in source="produktTyp" target="produktTyp" />
+        <camunda:in source="istMassanfertigung" target="istMassanfertigung" />
+        <camunda:out source="patientendatenVollstaendig" target="patientendatenVollstaendig" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_typ_mass</bpmn:incoming>
+      <bpmn:outgoing>Flow_call_preis</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="Task_Preis" name="Angebotspreis kalkulieren">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="angebotspreis" label="Angebotspreis (EUR)" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_call_preis</bpmn:incoming>
+      <bpmn:outgoing>Flow_preis_merge</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Lager" name="Lagerbestand prüfen">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="lagerVerfuegbar" label="Ausreichend Bestand vorhanden?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_typ_std</bpmn:incoming>
+      <bpmn:incoming>Flow_klaeren_loop</bpmn:incoming>
+      <bpmn:outgoing>Flow_lager_verf</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Verf" name="Verfügbar?" default="Flow_verf_nein">
+      <bpmn:incoming>Flow_lager_verf</bpmn:incoming>
+      <bpmn:outgoing>Flow_verf_ja</bpmn:outgoing>
+      <bpmn:outgoing>Flow_verf_nein</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Klaeren" name="Verfügbarkeit klären">
+      <bpmn:incoming>Flow_verf_nein</bpmn:incoming>
+      <bpmn:outgoing>Flow_klaeren_loop</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Reservieren" name="Bestand reservieren">
+      <bpmn:incoming>Flow_verf_ja</bpmn:incoming>
+      <bpmn:outgoing>Flow_reservieren_merge</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Merge">
+      <bpmn:incoming>Flow_preis_merge</bpmn:incoming>
+      <bpmn:incoming>Flow_reservieren_merge</bpmn:incoming>
+      <bpmn:outgoing>Flow_merge_freigabe</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Freigabe" name="Auftrag bestätigen und freigeben">
+      <bpmn:incoming>Flow_merge_freigabe</bpmn:incoming>
+      <bpmn:outgoing>Flow_freigabe_mail</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Task_Mail" name="Bestätigung per E-Mail senden" camunda:type="external" camunda:topic="">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_freigabe_mail</bpmn:incoming>
+      <bpmn:outgoing>Flow_1c2tret</bpmn:outgoing>
+    </bpmn:sendTask>
     <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Bestellung" targetRef="Task_Erfassen" />
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Erfassen" targetRef="Task_PruefenVollst" />
     <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_PruefenVollst" targetRef="Gateway_Vollst" />
-    <bpmn:sequenceFlow id="Flow_nein_vollst" sourceRef="Gateway_Vollst" targetRef="Task_Kontaktieren" name="nein" />
+    <bpmn:sequenceFlow id="Flow_nein_vollst" name="nein" sourceRef="Gateway_Vollst" targetRef="Task_Kontaktieren" />
     <bpmn:sequenceFlow id="Flow_kontakt_nach" sourceRef="Task_Kontaktieren" targetRef="Task_Nachgereicht" />
     <bpmn:sequenceFlow id="Flow_nach_pruef" sourceRef="Task_Nachgereicht" targetRef="Task_PruefenVollst" />
-    <bpmn:sequenceFlow id="Flow_ja_vollst" sourceRef="Gateway_Vollst" targetRef="Gateway_Typ" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${angabenVollstaendig == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_typ_mass" sourceRef="Gateway_Typ" targetRef="Call_Datenpruefung" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${istMassanfertigung == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_typ_std" sourceRef="Gateway_Typ" targetRef="Task_Lager" name="nein" />
+    <bpmn:sequenceFlow id="Flow_ja_vollst" name="ja" sourceRef="Gateway_Vollst" targetRef="Gateway_Typ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${angabenVollstaendig == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_typ_mass" name="ja" sourceRef="Gateway_Typ" targetRef="Call_Datenpruefung">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${istMassanfertigung == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_typ_std" name="nein" sourceRef="Gateway_Typ" targetRef="Task_Lager" />
     <bpmn:sequenceFlow id="Flow_call_preis" sourceRef="Call_Datenpruefung" targetRef="Task_Preis" />
     <bpmn:sequenceFlow id="Flow_preis_merge" sourceRef="Task_Preis" targetRef="Gateway_Merge" />
     <bpmn:sequenceFlow id="Flow_lager_verf" sourceRef="Task_Lager" targetRef="Gateway_Verf" />
-    <bpmn:sequenceFlow id="Flow_verf_ja" sourceRef="Gateway_Verf" targetRef="Task_Reservieren" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${lagerVerfuegbar == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_verf_ja" name="ja" sourceRef="Gateway_Verf" targetRef="Task_Reservieren">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${lagerVerfuegbar == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_reservieren_merge" sourceRef="Task_Reservieren" targetRef="Gateway_Merge" />
-    <bpmn:sequenceFlow id="Flow_verf_nein" sourceRef="Gateway_Verf" targetRef="Task_Klaeren" name="nein" />
+    <bpmn:sequenceFlow id="Flow_verf_nein" name="nein" sourceRef="Gateway_Verf" targetRef="Task_Klaeren" />
     <bpmn:sequenceFlow id="Flow_klaeren_loop" sourceRef="Task_Klaeren" targetRef="Task_Lager" />
     <bpmn:sequenceFlow id="Flow_merge_freigabe" sourceRef="Gateway_Merge" targetRef="Task_Freigabe" />
     <bpmn:sequenceFlow id="Flow_freigabe_mail" sourceRef="Task_Freigabe" targetRef="Task_Mail" />
-    <bpmn:sequenceFlow id="Flow_mail_typ2" sourceRef="Task_Mail" targetRef="Gateway_Typ2" />
-    <bpmn:sequenceFlow id="Flow_typ2_std" sourceRef="Gateway_Typ2" targetRef="Task_Liefern" name="nein" />
-    <bpmn:sequenceFlow id="Flow_typ2_mass" sourceRef="Gateway_Typ2" targetRef="Task_AnFertigung" name="ja"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${istMassanfertigung == true}</bpmn:conditionExpression></bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_liefern_end" sourceRef="Task_Liefern" targetRef="End_Standard" />
-    <bpmn:sequenceFlow id="Flow_fertigung_end" sourceRef="Task_AnFertigung" targetRef="End_Fertigung" />
+    <bpmn:receiveTask id="Task_Nachgereicht" name="Nachgereichte Angaben entgegennehmen">
+      <bpmn:incoming>Flow_kontakt_nach</bpmn:incoming>
+      <bpmn:outgoing>Flow_nach_pruef</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="Task_Kontaktieren" name="Kunde kontaktieren und Angaben nachfordern" camunda:type="external" camunda:topic="">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_nein_vollst</bpmn:incoming>
+      <bpmn:outgoing>Flow_kontakt_nach</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="Flow_1c2tret" sourceRef="Task_Mail" targetRef="Task_Liefern" />
+    <bpmn:sendTask id="Task_Liefern" name="Auftrag an die Auftragsbearbeitung weiterleiten" camunda:type="external" camunda:topic="">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_1c2tret</bpmn:incoming>
+      <bpmn:outgoing>Flow_liefern_end</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="End_Standard" name="Auftrag zur Erfüllung gegeben">
+      <bpmn:incoming>Flow_liefern_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Bestellung" name="Bestellung geht ein">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="kundeId" type="string">
+            <camunda:properties />
+            <camunda:validation />
+          </camunda:formField>
+          <camunda:formField id="auftragNr" type="string" />
+          <camunda:formField id="produktTyp" type="string" />
+          <camunda:formField id="bestellmenge" type="long" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_17ai4yf" messageRef="Message_1j2rsi0" />
+    </bpmn:startEvent>
   </bpmn:process>
+  <bpmn:message id="Message_1j2rsi0" name="Bestellung" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_p1_bestellung">
-    <bpmndi:BPMNPlane id="BPMNPlane_p1_bestellung" bpmnElement="Collaboration_p1_bestellung">
-      <bpmndi:BPMNShape id="Participant_p1_bestellung_di" bpmnElement="Participant_p1_bestellung" isHorizontal="true"><dc:Bounds x="160" y="200" width="2040" height="600" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Vertrieb_di" bpmnElement="Lane_Vertrieb" isHorizontal="true"><dc:Bounds x="190" y="200" width="2010" height="260" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Lager_di" bpmnElement="Lane_Lager" isHorizontal="true"><dc:Bounds x="190" y="460" width="2010" height="200" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Fertigung_di" bpmnElement="Lane_Fertigung" isHorizontal="true"><dc:Bounds x="190" y="660" width="2010" height="140" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_Bestellung_di" bpmnElement="Start_Bestellung"><dc:Bounds x="232" y="352" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="393" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen"><dc:Bounds x="330" y="330" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_PruefenVollst_di" bpmnElement="Task_PruefenVollst"><dc:Bounds x="500" y="330" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Vollst_di" bpmnElement="Gateway_Vollst" isMarkerVisible="true"><dc:Bounds x="705" y="345" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="680" y="398" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Kontaktieren_di" bpmnElement="Task_Kontaktieren"><dc:Bounds x="670" y="210" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Nachgereicht_di" bpmnElement="Task_Nachgereicht"><dc:Bounds x="500" y="210" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Typ_di" bpmnElement="Gateway_Typ" isMarkerVisible="true"><dc:Bounds x="835" y="345" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="810" y="312" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Call_Datenpruefung_di" bpmnElement="Call_Datenpruefung"><dc:Bounds x="950" y="330" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Preis_di" bpmnElement="Task_Preis"><dc:Bounds x="1120" y="330" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Lager_di" bpmnElement="Task_Lager"><dc:Bounds x="960" y="480" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Verf_di" bpmnElement="Gateway_Verf" isMarkerVisible="true"><dc:Bounds x="1115" y="495" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1090" y="462" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Klaeren_di" bpmnElement="Task_Klaeren"><dc:Bounds x="1090" y="570" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Reservieren_di" bpmnElement="Task_Reservieren"><dc:Bounds x="1230" y="480" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true"><dc:Bounds x="1395" y="345" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Freigabe_di" bpmnElement="Task_Freigabe"><dc:Bounds x="1500" y="330" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Mail_di" bpmnElement="Task_Mail"><dc:Bounds x="1670" y="330" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_Typ2_di" bpmnElement="Gateway_Typ2" isMarkerVisible="true"><dc:Bounds x="1855" y="345" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1830" y="312" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Liefern_di" bpmnElement="Task_Liefern"><dc:Bounds x="1970" y="330" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_AnFertigung_di" bpmnElement="Task_AnFertigung"><dc:Bounds x="1960" y="690" width="120" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_Standard_di" bpmnElement="End_Standard"><dc:Bounds x="2142" y="352" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2115" y="393" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_Fertigung_di" bpmnElement="End_Fertigung"><dc:Bounds x="2142" y="712" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2115" y="753" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="268" y="370" /><di:waypoint x="330" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="450" y="370" /><di:waypoint x="500" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="620" y="370" /><di:waypoint x="705" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_nein_vollst_di" bpmnElement="Flow_nein_vollst"><di:waypoint x="730" y="345" /><di:waypoint x="730" y="290" /><bpmndi:BPMNLabel><dc:Bounds x="738" y="308" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_kontakt_nach_di" bpmnElement="Flow_kontakt_nach"><di:waypoint x="670" y="250" /><di:waypoint x="620" y="250" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_nach_pruef_di" bpmnElement="Flow_nach_pruef"><di:waypoint x="560" y="290" /><di:waypoint x="560" y="330" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ja_vollst_di" bpmnElement="Flow_ja_vollst"><di:waypoint x="755" y="370" /><di:waypoint x="835" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="780" y="352" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_typ_mass_di" bpmnElement="Flow_typ_mass"><di:waypoint x="885" y="370" /><di:waypoint x="950" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="908" y="352" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_typ_std_di" bpmnElement="Flow_typ_std"><di:waypoint x="860" y="395" /><di:waypoint x="860" y="520" /><di:waypoint x="960" y="520" /><bpmndi:BPMNLabel><dc:Bounds x="868" y="420" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_call_preis_di" bpmnElement="Flow_call_preis"><di:waypoint x="1070" y="370" /><di:waypoint x="1120" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_preis_merge_di" bpmnElement="Flow_preis_merge"><di:waypoint x="1220" y="370" /><di:waypoint x="1395" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_lager_verf_di" bpmnElement="Flow_lager_verf"><di:waypoint x="1060" y="520" /><di:waypoint x="1115" y="520" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_verf_ja_di" bpmnElement="Flow_verf_ja"><di:waypoint x="1165" y="520" /><di:waypoint x="1230" y="520" /><bpmndi:BPMNLabel><dc:Bounds x="1190" y="502" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_reservieren_merge_di" bpmnElement="Flow_reservieren_merge"><di:waypoint x="1330" y="520" /><di:waypoint x="1420" y="520" /><di:waypoint x="1420" y="395" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_verf_nein_di" bpmnElement="Flow_verf_nein"><di:waypoint x="1140" y="545" /><di:waypoint x="1140" y="570" /><bpmndi:BPMNLabel><dc:Bounds x="1148" y="547" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_klaeren_loop_di" bpmnElement="Flow_klaeren_loop"><di:waypoint x="1090" y="610" /><di:waypoint x="1010" y="610" /><di:waypoint x="1010" y="560" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_merge_freigabe_di" bpmnElement="Flow_merge_freigabe"><di:waypoint x="1445" y="370" /><di:waypoint x="1500" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_freigabe_mail_di" bpmnElement="Flow_freigabe_mail"><di:waypoint x="1620" y="370" /><di:waypoint x="1670" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_mail_typ2_di" bpmnElement="Flow_mail_typ2"><di:waypoint x="1790" y="370" /><di:waypoint x="1855" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_typ2_std_di" bpmnElement="Flow_typ2_std"><di:waypoint x="1905" y="370" /><di:waypoint x="1970" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="1925" y="352" width="25" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_typ2_mass_di" bpmnElement="Flow_typ2_mass"><di:waypoint x="1880" y="395" /><di:waypoint x="1880" y="730" /><di:waypoint x="1960" y="730" /><bpmndi:BPMNLabel><dc:Bounds x="1888" y="550" width="15" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_liefern_end_di" bpmnElement="Flow_liefern_end"><di:waypoint x="2070" y="370" /><di:waypoint x="2142" y="370" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_fertigung_end_di" bpmnElement="Flow_fertigung_end"><di:waypoint x="2080" y="730" /><di:waypoint x="2142" y="730" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Participant_Kunde_di" bpmnElement="Participant_Kunde" isHorizontal="true"><dc:Bounds x="160" y="80" width="2040" height="60" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1"><di:waypoint x="390" y="140" /><di:waypoint x="390" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="398" y="160" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2"><di:waypoint x="730" y="210" /><di:waypoint x="730" y="140" /><bpmndi:BPMNLabel><dc:Bounds x="738" y="160" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Msg_3_di" bpmnElement="Msg_3"><di:waypoint x="560" y="140" /><di:waypoint x="560" y="210" /><bpmndi:BPMNLabel><dc:Bounds x="568" y="160" width="130" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Msg_4_di" bpmnElement="Msg_4"><di:waypoint x="1730" y="330" /><di:waypoint x="1730" y="140" /><bpmndi:BPMNLabel><dc:Bounds x="1738" y="160" width="110" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNPlane id="BPMNPlane_p1_bestellung" bpmnElement="collaboration_p1_bestellung">
+      <bpmndi:BPMNShape id="Participant_p1_bestellung_di" bpmnElement="Participant_p1_bestellung" isHorizontal="true">
+        <dc:Bounds x="160" y="200" width="2040" height="650" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Lager_di" bpmnElement="Lane_Lager" isHorizontal="true">
+        <dc:Bounds x="190" y="460" width="2010" height="390" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Vertrieb_di" bpmnElement="Lane_Vertrieb" isHorizontal="true">
+        <dc:Bounds x="190" y="200" width="2010" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen">
+        <dc:Bounds x="330" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PruefenVollst_di" bpmnElement="Task_PruefenVollst">
+        <dc:Bounds x="500" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Vollst_di" bpmnElement="Gateway_Vollst" isMarkerVisible="true">
+        <dc:Bounds x="705" y="345" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680" y="398" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Typ_di" bpmnElement="Gateway_Typ" isMarkerVisible="true">
+        <dc:Bounds x="835" y="345" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="810" y="312" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Datenpruefung_di" bpmnElement="Call_Datenpruefung">
+        <dc:Bounds x="950" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Preis_di" bpmnElement="Task_Preis">
+        <dc:Bounds x="1120" y="330" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Lager_di" bpmnElement="Task_Lager">
+        <dc:Bounds x="960" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Verf_di" bpmnElement="Gateway_Verf" isMarkerVisible="true">
+        <dc:Bounds x="1115" y="495" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="462" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Klaeren_di" bpmnElement="Task_Klaeren">
+        <dc:Bounds x="1090" y="570" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Reservieren_di" bpmnElement="Task_Reservieren">
+        <dc:Bounds x="1230" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true">
+        <dc:Bounds x="1395" y="345" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Freigabe_di" bpmnElement="Task_Freigabe">
+        <dc:Bounds x="1500" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Mail_di" bpmnElement="Task_Mail">
+        <dc:Bounds x="1670" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1qo1aoh_di" bpmnElement="Task_Nachgereicht">
+        <dc:Bounds x="500" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_00gaxun_di" bpmnElement="Task_Kontaktieren">
+        <dc:Bounds x="670" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1siz52u_di" bpmnElement="Task_Liefern">
+        <dc:Bounds x="1890" y="330" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Standard_di" bpmnElement="End_Standard">
+        <dc:Bounds x="2102" y="352" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2081" y="393" width="78" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0jdngl3_di" bpmnElement="Start_Bestellung">
+        <dc:Bounds x="232" y="352" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="209" y="393" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="268" y="370" />
+        <di:waypoint x="330" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="450" y="370" />
+        <di:waypoint x="500" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="620" y="370" />
+        <di:waypoint x="705" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_nein_vollst_di" bpmnElement="Flow_nein_vollst">
+        <di:waypoint x="730" y="345" />
+        <di:waypoint x="730" y="290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="739" y="308" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_kontakt_nach_di" bpmnElement="Flow_kontakt_nach">
+        <di:waypoint x="670" y="250" />
+        <di:waypoint x="600" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_nach_pruef_di" bpmnElement="Flow_nach_pruef">
+        <di:waypoint x="560" y="290" />
+        <di:waypoint x="560" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ja_vollst_di" bpmnElement="Flow_ja_vollst">
+        <di:waypoint x="755" y="370" />
+        <di:waypoint x="835" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="780" y="352" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_typ_mass_di" bpmnElement="Flow_typ_mass">
+        <di:waypoint x="885" y="370" />
+        <di:waypoint x="950" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="908" y="352" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_typ_std_di" bpmnElement="Flow_typ_std">
+        <di:waypoint x="860" y="395" />
+        <di:waypoint x="860" y="520" />
+        <di:waypoint x="960" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="420" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_call_preis_di" bpmnElement="Flow_call_preis">
+        <di:waypoint x="1070" y="370" />
+        <di:waypoint x="1120" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_preis_merge_di" bpmnElement="Flow_preis_merge">
+        <di:waypoint x="1220" y="370" />
+        <di:waypoint x="1395" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_lager_verf_di" bpmnElement="Flow_lager_verf">
+        <di:waypoint x="1060" y="520" />
+        <di:waypoint x="1115" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_verf_ja_di" bpmnElement="Flow_verf_ja">
+        <di:waypoint x="1165" y="520" />
+        <di:waypoint x="1230" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1190" y="502" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_reservieren_merge_di" bpmnElement="Flow_reservieren_merge">
+        <di:waypoint x="1330" y="520" />
+        <di:waypoint x="1420" y="520" />
+        <di:waypoint x="1420" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_verf_nein_di" bpmnElement="Flow_verf_nein">
+        <di:waypoint x="1140" y="545" />
+        <di:waypoint x="1140" y="570" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1148" y="547" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_klaeren_loop_di" bpmnElement="Flow_klaeren_loop">
+        <di:waypoint x="1090" y="610" />
+        <di:waypoint x="1010" y="610" />
+        <di:waypoint x="1010" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_merge_freigabe_di" bpmnElement="Flow_merge_freigabe">
+        <di:waypoint x="1445" y="370" />
+        <di:waypoint x="1500" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_freigabe_mail_di" bpmnElement="Flow_freigabe_mail">
+        <di:waypoint x="1620" y="370" />
+        <di:waypoint x="1670" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_liefern_end_di" bpmnElement="Flow_liefern_end">
+        <di:waypoint x="1990" y="370" />
+        <di:waypoint x="2102" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1c2tret_di" bpmnElement="Flow_1c2tret">
+        <di:waypoint x="1790" y="370" />
+        <di:waypoint x="1890" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Kunde_di" bpmnElement="Participant_Kunde" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2040" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_036qbwn_di" bpmnElement="Participant_036qbwn" isHorizontal="true">
+        <dc:Bounds x="190" y="790" width="2010" height="60" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2">
+        <di:waypoint x="730" y="210" />
+        <di:waypoint x="730" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="743" y="160" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_3_di" bpmnElement="Msg_3">
+        <di:waypoint x="560" y="140" />
+        <di:waypoint x="560" y="210" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="571" y="160" width="125" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_4_di" bpmnElement="Msg_4">
+        <di:waypoint x="1730" y="330" />
+        <di:waypoint x="1730" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1738" y="160" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ee6ojw_di" bpmnElement="Flow_1ee6ojw">
+        <di:waypoint x="250" y="140" />
+        <di:waypoint x="250" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="160" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0042vwi_di" bpmnElement="Flow_0042vwi">
+        <di:waypoint x="1940" y="410" />
+        <di:waypoint x="1940" y="790" />
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>
