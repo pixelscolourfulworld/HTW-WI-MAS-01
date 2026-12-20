@@ -23,6 +23,8 @@
         <bpmn:flowNodeRef>Gateway_Merge</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Freigabe</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Mail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Script_Slack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Script_Route</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Nachgereicht</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Kontaktieren</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Liefern</bpmn:flowNodeRef>
@@ -43,6 +45,7 @@
           <camunda:formField id="auftragNr" label="Auftragsnummer" type="string" />
           <camunda:formField id="produktTyp" label="Produkt / Produktkategorie" type="string" />
           <camunda:formField id="bestellmenge" label="Bestellmenge" type="long" />
+          <camunda:formField id="lieferadresse" label="Lieferadresse" type="string" />
         </camunda:formData>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1</bpmn:incoming>
@@ -121,9 +124,9 @@
       <bpmn:incoming>Flow_merge_freigabe</bpmn:incoming>
       <bpmn:outgoing>Flow_freigabe_mail</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:sendTask id="Task_Mail" name="Bestätigung per E-Mail senden" camunda:type="external" camunda:topic="">
+    <bpmn:sendTask id="Task_Mail" name="Bestätigung per E-Mail senden" camunda:type="external" camunda:topic="mail">
       <bpmn:extensionElements />
-      <bpmn:incoming>Flow_freigabe_mail</bpmn:incoming>
+      <bpmn:incoming>Flow_slack_mail</bpmn:incoming>
       <bpmn:outgoing>Flow_1c2tret</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Bestellung" targetRef="Task_Erfassen" />
@@ -149,23 +152,162 @@
     <bpmn:sequenceFlow id="Flow_verf_nein" name="nein" sourceRef="Gateway_Verf" targetRef="Task_Klaeren" />
     <bpmn:sequenceFlow id="Flow_klaeren_loop" sourceRef="Task_Klaeren" targetRef="Task_Lager" />
     <bpmn:sequenceFlow id="Flow_merge_freigabe" sourceRef="Gateway_Merge" targetRef="Task_Freigabe" />
-    <bpmn:sequenceFlow id="Flow_freigabe_mail" sourceRef="Task_Freigabe" targetRef="Task_Mail" />
+    <bpmn:sequenceFlow id="Flow_freigabe_mail" sourceRef="Task_Freigabe" targetRef="Script_Slack" />
+    <bpmn:sequenceFlow id="Flow_slack_mail" sourceRef="Script_Slack" targetRef="Task_Mail" />
     <bpmn:sequenceFlow id="Flow_liefern_end" sourceRef="Task_Liefern" targetRef="End_Standard" />
     <bpmn:receiveTask id="Task_Nachgereicht" name="Nachgereichte Angaben entgegennehmen">
       <bpmn:incoming>Flow_kontakt_nach</bpmn:incoming>
       <bpmn:outgoing>Flow_nach_pruef</bpmn:outgoing>
     </bpmn:receiveTask>
-    <bpmn:sendTask id="Task_Kontaktieren" name="Kunde kontaktieren und Angaben nachfordern" camunda:type="external" camunda:topic="">
+    <bpmn:sendTask id="Task_Kontaktieren" name="Kunde kontaktieren und Angaben nachfordern" camunda:type="external" camunda:topic="kontaktieren">
       <bpmn:extensionElements />
       <bpmn:incoming>Flow_nein_vollst</bpmn:incoming>
       <bpmn:outgoing>Flow_kontakt_nach</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:sequenceFlow id="Flow_1c2tret" sourceRef="Task_Mail" targetRef="Task_Liefern" />
-    <bpmn:sendTask id="Task_Liefern" name="Auftrag an die Auftragsbearbeitung weiterleiten" camunda:type="external" camunda:topic="">
+    <bpmn:sequenceFlow id="Flow_1c2tret" sourceRef="Task_Mail" targetRef="Script_Route" />
+    <bpmn:sequenceFlow id="Flow_route_liefern" sourceRef="Script_Route" targetRef="Task_Liefern" />
+    <bpmn:sendTask id="Task_Liefern" name="Auftrag an die Auftragsbearbeitung weiterleiten" camunda:type="external" camunda:topic="liefern">
       <bpmn:extensionElements />
-      <bpmn:incoming>Flow_1c2tret</bpmn:incoming>
+      <bpmn:incoming>Flow_route_liefern</bpmn:incoming>
       <bpmn:outgoing>Flow_liefern_end</bpmn:outgoing>
     </bpmn:sendTask>
+    <bpmn:scriptTask id="Script_Slack" name="Auftragsfreigabe an Slack melden (REST)" scriptFormat="javascript">
+      <bpmn:documentation>REST-Aufruf per JavaScript an die Slack-API (Incoming Webhook): meldet die Auftragsfreigabe in den Slack-Kanal. Webhook-URL aus Umgebungsvariable SLACK_WEBHOOK_URL. Ergebnis in slackStatusCode.</bpmn:documentation>
+      <bpmn:incoming>Flow_freigabe_mail</bpmn:incoming>
+      <bpmn:outgoing>Flow_slack_mail</bpmn:outgoing>
+      <bpmn:script>function http(method, urlStr, contentType, payload) {
+    var con = new java.net.URL(urlStr).openConnection();
+    con.setRequestMethod(method);
+    con.setConnectTimeout(5000);
+    con.setReadTimeout(8000);
+    con.setRequestProperty("Accept", "application/json");
+    if (payload != null) {
+        con.setRequestProperty("Content-Type", contentType);
+        con.setDoOutput(true);
+        var os = con.getOutputStream();
+        var writer = new java.io.OutputStreamWriter(os, "UTF-8");
+        writer.write(payload);
+        writer.flush();
+        writer.close();
+    }
+    var status = con.getResponseCode();
+    var stream = (status &gt;= 400) ? con.getErrorStream() : con.getInputStream();
+    var body = "";
+    if (stream != null) {
+        var sc = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A");
+        body = sc.hasNext() ? String(sc.next()) : "";
+        sc.close();
+    }
+    return { status: status, body: body };
+}
+function env(name) {
+    var v = java.lang.System.getenv(name);
+    return (v == null || String(v) == "") ? null : String(v);
+}
+function val(name) {
+    var v = execution.getVariable(name);
+    return (v == null) ? "" : String(v);
+}
+// REST-Aufruf (Slack Incoming Webhook): Auftragsfreigabe melden
+// Webhook-URL steht NICHT im Modell, sondern in der Umgebungsvariable SLACK_WEBHOOK_URL
+var statusCode = -2;   // -2 = uebersprungen (keine Webhook-URL), -1 = Fehler
+try {
+    var hook = env("SLACK_WEBHOOK_URL");
+    if (hook != null) {
+        var text = "Auftrag " + val("auftragNr") + " freigegeben | Kunde: " + val("kundeId")
+            + " | Produkt: " + val("produktTyp") + " | Menge: " + val("bestellmenge");
+        var r = http("POST", hook, "application/json; charset=UTF-8", JSON.stringify({ text: text }));
+        statusCode = r.status;
+    }
+} catch (e) {
+    statusCode = -1;
+    execution.setVariable("slackFehler", String(e));
+}
+execution.setVariable("slackStatusCode", statusCode);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="Script_Route" name="Lieferroute berechnen (Google Maps)" scriptFormat="javascript">
+      <bpmn:documentation>REST-Aufruf per JavaScript an die Google-Maps-Routes-API: Distanz und Fahrzeit von der Werkstatt zur Lieferadresse. API-Key aus Umgebungsvariable GOOGLE_MAPS_API_KEY. Ergebnis in routeDistanzKm, routeDauerMin, routeText, routeStatusCode.</bpmn:documentation>
+      <bpmn:incoming>Flow_1c2tret</bpmn:incoming>
+      <bpmn:outgoing>Flow_route_liefern</bpmn:outgoing>
+      <bpmn:script>function http(method, urlStr, contentType, payload, headers) {
+    var con = new java.net.URL(urlStr).openConnection();
+    con.setRequestMethod(method);
+    con.setConnectTimeout(5000);
+    con.setReadTimeout(8000);
+    con.setRequestProperty("Accept", "application/json");
+    if (headers != null) {
+        for (var h in headers) {
+            con.setRequestProperty(h, headers[h]);
+        }
+    }
+    if (payload != null) {
+        con.setRequestProperty("Content-Type", contentType);
+        con.setDoOutput(true);
+        var os = con.getOutputStream();
+        var writer = new java.io.OutputStreamWriter(os, "UTF-8");
+        writer.write(payload);
+        writer.flush();
+        writer.close();
+    }
+    var status = con.getResponseCode();
+    var stream = (status &gt;= 400) ? con.getErrorStream() : con.getInputStream();
+    var body = "";
+    if (stream != null) {
+        var sc = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A");
+        body = sc.hasNext() ? String(sc.next()) : "";
+        sc.close();
+    }
+    return { status: status, body: body };
+}
+function env(name) {
+    var v = java.lang.System.getenv(name);
+    return (v == null || String(v) == "") ? null : String(v);
+}
+function val(name) {
+    var v = execution.getVariable(name);
+    return (v == null) ? "" : String(v);
+}
+// REST-Aufruf (Google Maps Routes API): Route Werkstatt -&gt; Lieferadresse
+// API-Key steht NICHT im Modell, sondern in der Umgebungsvariable GOOGLE_MAPS_API_KEY
+var werkstatt = "Berlin, Deutschland";   // Startadresse der Werkstatt hier anpassen
+var statusCode = -2;   // -2 = uebersprungen (kein Key oder keine Lieferadresse), -1 = Fehler
+try {
+    var key = env("GOOGLE_MAPS_API_KEY");
+    var ziel = val("lieferadresse");
+    if (key != null &amp;&amp; ziel != "") {
+        var anfrage = JSON.stringify({
+            origin: { address: werkstatt },
+            destination: { address: ziel },
+            travelMode: "DRIVE",
+            languageCode: "de-DE",
+            units: "METRIC"
+        });
+        var kopf = {
+            "X-Goog-Api-Key": key,
+            "X-Goog-FieldMask": "routes.distanceMeters,routes.duration,routes.localizedValues"
+        };
+        var r = http("POST", "https://routes.googleapis.com/directions/v2:computeRoutes",
+                     "application/json; charset=UTF-8", anfrage, kopf);
+        statusCode = r.status;
+        if (statusCode == 200) {
+            var j = JSON.parse(r.body);
+            if (j.routes != null &amp;&amp; j.routes.length &gt; 0) {
+                var rt = j.routes[0];
+                var sek = parseInt(String(rt.duration));
+                execution.setVariable("routeDistanzKm", Math.round(rt.distanceMeters / 100) / 10);
+                execution.setVariable("routeDauerMin", Math.round(sek / 60));
+                execution.setVariable("routeText", rt.localizedValues.distance.text + ", " + rt.localizedValues.duration.text);
+            }
+        } else {
+            execution.setVariable("routeFehler", String(r.body));
+        }
+    }
+} catch (e) {
+    statusCode = -1;
+    execution.setVariable("routeFehler", String(e));
+}
+execution.setVariable("routeStatusCode", statusCode);</bpmn:script>
+    </bpmn:scriptTask>
     <bpmn:endEvent id="End_Standard" name="Auftrag zur Erfüllung gegeben">
       <bpmn:incoming>Flow_liefern_end</bpmn:incoming>
     </bpmn:endEvent>
@@ -179,6 +321,7 @@
           <camunda:formField id="auftragNr" type="string" />
           <camunda:formField id="produktTyp" type="string" />
           <camunda:formField id="bestellmenge" type="long" />
+          <camunda:formField id="lieferadresse" label="Lieferadresse" type="string" />
         </camunda:formData>
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
@@ -189,13 +332,13 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_p1_bestellung">
     <bpmndi:BPMNPlane id="BPMNPlane_p1_bestellung" bpmnElement="collaboration_p1_bestellung">
       <bpmndi:BPMNShape id="Participant_p1_bestellung_di" bpmnElement="Participant_p1_bestellung" isHorizontal="true">
-        <dc:Bounds x="160" y="200" width="2040" height="650" />
+        <dc:Bounds x="160" y="200" width="2380" height="650" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Lager_di" bpmnElement="Lane_Lager" isHorizontal="true">
-        <dc:Bounds x="190" y="460" width="2010" height="390" />
+        <dc:Bounds x="190" y="460" width="2350" height="390" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Vertrieb_di" bpmnElement="Lane_Vertrieb" isHorizontal="true">
-        <dc:Bounds x="190" y="200" width="2010" height="260" />
+        <dc:Bounds x="190" y="200" width="2350" height="260" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen">
         <dc:Bounds x="330" y="330" width="120" height="80" />
@@ -243,7 +386,7 @@
         <dc:Bounds x="1500" y="330" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Mail_di" bpmnElement="Task_Mail">
-        <dc:Bounds x="1670" y="330" width="120" height="80" />
+        <dc:Bounds x="1840" y="330" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1qo1aoh_di" bpmnElement="Task_Nachgereicht">
         <dc:Bounds x="500" y="210" width="100" height="80" />
@@ -252,12 +395,18 @@
         <dc:Bounds x="670" y="210" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1siz52u_di" bpmnElement="Task_Liefern">
-        <dc:Bounds x="1890" y="330" width="100" height="80" />
+        <dc:Bounds x="2230" y="330" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Script_Slack_di" bpmnElement="Script_Slack">
+        <dc:Bounds x="1670" y="330" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Script_Route_di" bpmnElement="Script_Route">
+        <dc:Bounds x="2010" y="330" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_Standard_di" bpmnElement="End_Standard">
-        <dc:Bounds x="2102" y="352" width="36" height="36" />
+        <dc:Bounds x="2442" y="352" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2081" y="393" width="78" height="40" />
+          <dc:Bounds x="2421" y="393" width="78" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0jdngl3_di" bpmnElement="Start_Bestellung">
@@ -359,19 +508,27 @@
         <di:waypoint x="1620" y="370" />
         <di:waypoint x="1670" y="370" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_slack_mail_di" bpmnElement="Flow_slack_mail">
+        <di:waypoint x="1790" y="370" />
+        <di:waypoint x="1840" y="370" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_liefern_end_di" bpmnElement="Flow_liefern_end">
-        <di:waypoint x="1990" y="370" />
-        <di:waypoint x="2102" y="370" />
+        <di:waypoint x="2330" y="370" />
+        <di:waypoint x="2442" y="370" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1c2tret_di" bpmnElement="Flow_1c2tret">
-        <di:waypoint x="1790" y="370" />
-        <di:waypoint x="1890" y="370" />
+        <di:waypoint x="1960" y="370" />
+        <di:waypoint x="2010" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_route_liefern_di" bpmnElement="Flow_route_liefern">
+        <di:waypoint x="2130" y="370" />
+        <di:waypoint x="2230" y="370" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_Kunde_di" bpmnElement="Participant_Kunde" isHorizontal="true">
-        <dc:Bounds x="160" y="80" width="2040" height="60" />
+        <dc:Bounds x="160" y="80" width="2380" height="60" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Participant_036qbwn_di" bpmnElement="Participant_036qbwn" isHorizontal="true">
-        <dc:Bounds x="190" y="790" width="2010" height="60" />
+        <dc:Bounds x="190" y="790" width="2350" height="60" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2">
@@ -389,10 +546,10 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Msg_4_di" bpmnElement="Msg_4">
-        <di:waypoint x="1730" y="330" />
-        <di:waypoint x="1730" y="140" />
+        <di:waypoint x="1900" y="330" />
+        <di:waypoint x="1900" y="140" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1738" y="160" width="110" height="14" />
+          <dc:Bounds x="1908" y="160" width="110" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1ee6ojw_di" bpmnElement="Flow_1ee6ojw">
@@ -403,8 +560,8 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0042vwi_di" bpmnElement="Flow_0042vwi">
-        <di:waypoint x="1940" y="410" />
-        <di:waypoint x="1940" y="790" />
+        <di:waypoint x="2280" y="410" />
+        <di:waypoint x="2280" y="790" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

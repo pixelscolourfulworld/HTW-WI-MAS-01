@@ -30,6 +30,7 @@
         <bpmn:flowNodeRef>End_Service</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Start_Anfrage</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Informieren</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Script_Trello</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Technik" name="Technische Abteilung">
         <bpmn:flowNodeRef>Task_Analyse</bpmn:flowNodeRef>
@@ -128,7 +129,7 @@
       <bpmn:outgoing>Flow_dok</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:endEvent id="End_Service" name="Servicefall abgeschlossen">
-      <bpmn:incoming>Flow_dok</bpmn:incoming>
+      <bpmn:incoming>Flow_trello_end</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Anfrage" targetRef="Task_Erfassen" />
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Erfassen" targetRef="Gateway_M0" />
@@ -157,10 +158,11 @@
     <bpmn:sequenceFlow id="Flow_info_gel" sourceRef="Task_Informieren" targetRef="Gateway_Geloest" />
     <bpmn:sequenceFlow id="Flow_gel_ja" name="ja" sourceRef="Gateway_Geloest" targetRef="Task_Dokumentieren" />
     <bpmn:sequenceFlow id="Flow_gel_nein" name="nein" sourceRef="Gateway_Geloest" targetRef="Task_Erneut">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${geloest == false}</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${problemGeloest == false}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_erneut_loop" sourceRef="Task_Erneut" targetRef="Gateway_M0" />
-    <bpmn:sequenceFlow id="Flow_dok" sourceRef="Task_Dokumentieren" targetRef="End_Service" />
+    <bpmn:sequenceFlow id="Flow_dok" sourceRef="Task_Dokumentieren" targetRef="Script_Trello" />
+    <bpmn:sequenceFlow id="Flow_trello_end" sourceRef="Script_Trello" targetRef="End_Service" />
     <bpmn:startEvent id="Start_Anfrage" name="Serviceanfrage geht ein">
       <bpmn:extensionElements>
         <camunda:formData>
@@ -172,7 +174,75 @@
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_1ya0fo3" messageRef="Message_1q288rg" />
     </bpmn:startEvent>
-    <bpmn:sendTask id="Task_Informieren" name="Kunden über Ergebnis informieren" camunda:type="external" camunda:topic="">
+    <bpmn:scriptTask id="Script_Trello" name="Servicefall als Trello-Karte anlegen (REST)" scriptFormat="javascript">
+      <bpmn:documentation>REST-Aufruf per JavaScript an die Trello-API: legt zum abgeschlossenen Servicefall eine Karte in der Trello-Liste an. Zugangsdaten aus Umgebungsvariablen TRELLO_KEY, TRELLO_TOKEN, TRELLO_LIST_ID. Ergebnis in trelloStatusCode, trelloKarteId, trelloKarteUrl.</bpmn:documentation>
+      <bpmn:incoming>Flow_dok</bpmn:incoming>
+      <bpmn:outgoing>Flow_trello_end</bpmn:outgoing>
+      <bpmn:script>function http(method, urlStr, contentType, payload) {
+    var con = new java.net.URL(urlStr).openConnection();
+    con.setRequestMethod(method);
+    con.setConnectTimeout(5000);
+    con.setReadTimeout(8000);
+    con.setRequestProperty("Accept", "application/json");
+    if (payload != null) {
+        con.setRequestProperty("Content-Type", contentType);
+        con.setDoOutput(true);
+        var os = con.getOutputStream();
+        var writer = new java.io.OutputStreamWriter(os, "UTF-8");
+        writer.write(payload);
+        writer.flush();
+        writer.close();
+    }
+    var status = con.getResponseCode();
+    var stream = (status &gt;= 400) ? con.getErrorStream() : con.getInputStream();
+    var body = "";
+    if (stream != null) {
+        var sc = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A");
+        body = sc.hasNext() ? String(sc.next()) : "";
+        sc.close();
+    }
+    return { status: status, body: body };
+}
+function env(name) {
+    var v = java.lang.System.getenv(name);
+    return (v == null || String(v) == "") ? null : String(v);
+}
+function val(name) {
+    var v = execution.getVariable(name);
+    return (v == null) ? "" : String(v);
+}
+// REST-Aufruf (Trello API): Servicefall als Karte anlegen
+// Zugangsdaten stehen NICHT im Modell, sondern in den Umgebungsvariablen
+// TRELLO_KEY, TRELLO_TOKEN und TRELLO_LIST_ID
+var statusCode = -2;   // -2 = uebersprungen (Zugangsdaten fehlen), -1 = Fehler
+try {
+    var key = env("TRELLO_KEY");
+    var token = env("TRELLO_TOKEN");
+    var liste = env("TRELLO_LIST_ID");
+    if (key != null &amp;&amp; token != null &amp;&amp; liste != null) {
+        var name = "Servicefall " + val("auftragNr") + " (" + val("anfrageArt") + ")";
+        var desc = "Kunde: " + val("kundeId") + "\nAuftrag: " + val("auftragNr")
+            + "\nAnliegen: " + val("anliegen") + "\nProblem geloest: " + val("problemGeloest");
+        var u = "https://api.trello.com/1/cards?idList=" + encodeURIComponent(liste)
+            + "&amp;name=" + encodeURIComponent(name) + "&amp;desc=" + encodeURIComponent(desc)
+            + "&amp;key=" + encodeURIComponent(key) + "&amp;token=" + encodeURIComponent(token);
+        var r = http("POST", u, "application/x-www-form-urlencoded", "");
+        statusCode = r.status;
+        if (statusCode == 200) {
+            var j = JSON.parse(r.body);
+            execution.setVariable("trelloKarteId", String(j.id));
+            execution.setVariable("trelloKarteUrl", String(j.shortUrl));
+        } else {
+            execution.setVariable("trelloFehler", String(r.body));
+        }
+    }
+} catch (e) {
+    statusCode = -1;
+    execution.setVariable("trelloFehler", String(e));
+}
+execution.setVariable("trelloStatusCode", statusCode);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sendTask id="Task_Informieren" name="Kunden über Ergebnis informieren" camunda:type="external" camunda:topic="informieren">
       <bpmn:incoming>Flow_ergebnis_info</bpmn:incoming>
       <bpmn:outgoing>Flow_info_gel</bpmn:outgoing>
     </bpmn:sendTask>
@@ -181,16 +251,16 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_p3_service">
     <bpmndi:BPMNPlane id="BPMNPlane_p3_service" bpmnElement="Collaboration_p3_service">
       <bpmndi:BPMNShape id="Participant_p3_service_di" bpmnElement="Participant_p3_service" isHorizontal="true">
-        <dc:Bounds x="160" y="200" width="2260" height="540" />
+        <dc:Bounds x="160" y="200" width="2380" height="540" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Technik_di" bpmnElement="Lane_Technik" isHorizontal="true">
-        <dc:Bounds x="190" y="580" width="2230" height="160" />
+        <dc:Bounds x="190" y="580" width="2350" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Service_di" bpmnElement="Lane_Service" isHorizontal="true">
-        <dc:Bounds x="190" y="420" width="2230" height="160" />
+        <dc:Bounds x="190" y="420" width="2350" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_QK_di" bpmnElement="Lane_QK" isHorizontal="true">
-        <dc:Bounds x="190" y="200" width="2230" height="220" />
+        <dc:Bounds x="190" y="200" width="2350" height="220" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Erfassen_di" bpmnElement="Task_Erfassen">
         <dc:Bounds x="330" y="460" width="120" height="80" />
@@ -254,9 +324,9 @@
         <dc:Bounds x="2120" y="460" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_Service_di" bpmnElement="End_Service">
-        <dc:Bounds x="2302" y="482" width="36" height="36" />
+        <dc:Bounds x="2460" y="482" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2275" y="523" width="90" height="40" />
+          <dc:Bounds x="2433" y="523" width="90" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1ak8iws_di" bpmnElement="Start_Anfrage">
@@ -264,6 +334,9 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="212" y="523" width="77" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Script_Trello_di" bpmnElement="Script_Trello">
+        <dc:Bounds x="2290" y="460" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1dqk5mq_di" bpmnElement="Task_Informieren">
         <dc:Bounds x="1846" y="460" width="100" height="80" />
@@ -379,7 +452,7 @@
         <di:waypoint x="2040" y="475" />
         <di:waypoint x="2040" y="410" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2049" y="430" width="23" height="14" />
+          <dc:Bounds x="2050" y="430" width="21" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_erneut_loop_di" bpmnElement="Flow_erneut_loop">
@@ -390,10 +463,14 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_dok_di" bpmnElement="Flow_dok">
         <di:waypoint x="2240" y="500" />
-        <di:waypoint x="2302" y="500" />
+        <di:waypoint x="2290" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_trello_end_di" bpmnElement="Flow_trello_end">
+        <di:waypoint x="2410" y="500" />
+        <di:waypoint x="2460" y="500" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_Kunde_di" bpmnElement="Participant_Kunde" isHorizontal="true">
-        <dc:Bounds x="160" y="80" width="2260" height="60" />
+        <dc:Bounds x="160" y="80" width="2380" height="60" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2">
         <di:waypoint x="1896" y="460" />
