@@ -314,13 +314,13 @@ execution.setVariable("routeStatusCode", statusCode);</bpmn:script>
     <bpmn:startEvent id="Start_Bestellung" name="Bestellung geht ein">
       <bpmn:extensionElements>
         <camunda:formData>
-          <camunda:formField id="kundeId" type="string">
+          <camunda:formField id="kundeId" label="Kunde ID" type="string">
             <camunda:properties />
             <camunda:validation />
           </camunda:formField>
-          <camunda:formField id="auftragNr" type="string" />
-          <camunda:formField id="produktTyp" type="string" />
-          <camunda:formField id="bestellmenge" type="long" />
+          <camunda:formField id="auftragNr" label="Auftrag Nr" type="string" />
+          <camunda:formField id="produktTyp" label="Produkt Typ" type="string" />
+          <camunda:formField id="bestellmenge" label="Bestellmenge" type="long" />
           <camunda:formField id="lieferadresse" label="Lieferadresse" type="string" />
         </camunda:formData>
       </bpmn:extensionElements>
