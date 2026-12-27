@@ -74,7 +74,7 @@ Zur durchgängigen Automatisierung der Kernprozesse der **OrthoMade GmbH** (**P1
 
 | Bot-ID & Projektname | Zugehöriger Prozess & Task | Datenquelle (Input) | Zielsystem & Ergebnis (Output) |
 | :--- | :--- | :--- | :--- |
-| **B1 (`B1_AuftragsStarter`)** | **P1:** `Kundendaten und Bestellung erfassen` (`Task_Erfassen`) | `Data\Bestellungen.xlsx` (Blatt `Bestellungen`) | Startet je Zeile eine Instanz in Camunda & befüllt `kundeId`, `auftragNr`, `produktTyp`, `bestellmenge` |
+| **B1 (`B1_ProzessStart`)** | **P1:** Startformular `Bestellung geht ein` (`Start_Bestellung`) | `Data\Bestellungen.xlsx` (Blatt `Bestellungen`) | Startet je Zeile eine Instanz in Camunda & befüllt `kundeId`, `auftragNr`, `produktTyp`, `bestellmenge`, `lieferadresse` |
 | **B2 (`B2_Lagerbestand`)** | **P1:** `Lagerbestand prüfen` (`Task_Lager`) | Camunda Task-Beschreibung + `Data\Lagerbestand.xlsx` | Prüft Bestand, setzt Checkbox `lagerVerfuegbar` & bucht Bestand in Excel ab |
 | **B3 (`B3_Bewerbungspruefung`)** | **P3/P4:** `Unterlagen auf Vollständigkeit prüfen` | Lokaler Ordner `Data\Bewerbung_aktuell\` (PDFs) | Prüft Lebenslauf, Anschreiben & Zeugnis und setzt `unterlagenVollstaendig` |
 
@@ -82,16 +82,19 @@ Zur durchgängigen Automatisierung der Kernprozesse der **OrthoMade GmbH** (**P1
 
 ### Detailkonzeption der RPA-Bots
 
-#### Bot B1: Auftrags-Starter (`B1_AuftragsStarter`)
-* **Fachliche Aufgabe:** Automatisiertes Einlesen eingehender Sammelbestellungen aus Excel und Starten der entsprechenden Prozessinstanzen in Camunda.
+#### Bot B1: Auftrags-Starter (`B1_ProzessStart`)
+* **Fachliche Aufgabe:** Automatisiertes Einlesen von Sammelbestellungen aus Excel und Starten je einer Prozessinstanz von P1 pro Bestellung (Aufgabe 3B, 10 Testfälle).
+* **Voraussetzungen:** Camunda Run läuft auf `http://localhost:8080`, `p1_bestellung.bpmn` und `sub_datenpruefung_3d.bpmn` sind deployt, Google Chrome mit UiPath-Erweiterung (im Inkognitomodus zugelassen).
+* **Eingabedatei:** `Data\Bestellungen.xlsx`, Blatt `Bestellungen`, Spalten `kundeId`, `auftragNr`, `produktTyp`, `bestellmenge`, `lieferadresse`.
 * **Ablauflogik:**
-  1. Liest `Data\Bestellungen.xlsx` per `Read Range Workbook` in die `DataTable` `dtBestellungen`.
-  2. Öffnet Chrome (Inkognito) auf `http://localhost:8080/camunda/app/tasklist/`. Prüft per `Check App State` (`<webctrl tag='INPUT' type='password' />`), ob ein Login erforderlich ist, und meldet sich bei Bedarf mit `in_User` / `in_Passwort` an.
-  3. Iteriert per `For Each Row` über jede Bestellzeile:
-     * Klickt auf *Start process* $\rightarrow$ wählt *P1 Auftrag und Bestellung* $\rightarrow$ *Start*.
-     * Öffnet den neu erzeugten User Task *„Kundendaten und Bestellung erfassen“* und übernimmt ihn per *Claim*.
-     * Schreibt `kundeId`, `auftragNr`, `produktTyp` und `bestellmenge` in die Formularfelder und schließt mit *Complete* ab.
-* **Fehlerbehandlung:** Jede Iteration ist in einen `Try Catch`-Block gekapselt. Tritt bei einer Zeile ein UI-Fehler auf, speichert der Bot einen Screenshot (`Fehler_<auftragNr>.png`), loggt die Fehlermeldung und setzt die Verarbeitung mit der nächsten Bestellung fort.
+  1. Liest die Eingabedatei per `Read Range Workbook` in die `DataTable` `dtBestellungen`.
+  2. Öffnet die Camunda Tasklist in Chrome (Inkognito) und meldet sich mit `in_User` / `in_Passwort` an, falls das Login-Formular sichtbar ist.
+  3. Für jede Zeile (`For Each Row`):
+     * Klick auf *Start process* und Auswahl von *P1 Auftrag und Bestellung*.
+     * Ausfüllen der fünf Felder im Startformular und Klick auf *Start*.
+     * Prüfung per `Check App State`, ob der Startdialog geschlossen ist. Erst dann wird die Instanz als gestartet protokolliert.
+* **Ergebnis:** Pro Zeile eine laufende Instanz mit offener Aufgabe *„Bestellung entgegennehmen und erfassen“*, die von Mitarbeitenden geprüft und abgeschlossen wird.
+* **Fehlerbehandlung:** `Try Catch` pro Bestellung: Screenshot (`Fehler_<auftragNr>.png`), Eintrag im Log, Schließen des Dialogs, weiter mit der nächsten Zeile.
 
 #### Bot B2: Lagerbestands-Prüfer (`B2_Lagerbestand`)
 * **Fachliche Aufgabe:** Automatisierte Prüfung der Artikelverfügbarkeit für Standardaufträge und Reservierung/Abbuchung im lokalen Lagerbestand.

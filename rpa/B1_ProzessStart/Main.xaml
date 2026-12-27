@@ -210,76 +210,58 @@
                               <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="ecbXvxTklkuzGC2MqhSbcw" DesignTimeRectangle="1665, 152, 112, 42" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='      Start process ' tag='A' /&gt;" Guid="625d7acb-67cc-47b5-9b01-8e6c9ec34c4f" InformativeScreenshot="1617134078cee317decd122ecc40f8df.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/JJCnhI1d1kqs19iQCtCbxA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NClick.Target>
                           </uix:NClick>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Prozess 'P1 Auftrag und Bestellung' waehlen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
-                            <uix:NClick.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="XBZCohkRMUqjzkGycBv4mg" DesignTimeRectangle="539, 367, 164, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='               P1 Auftrag und Bestellung             ' tag='A' /&gt;" Guid="0474377b-f718-4caf-b5ce-0f9fc6f0d390" InformativeScreenshot="cd4abdb18d10e627f2db09ea8ece1a3d.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/SUwtgbjrMUqI6BXPRHoqQg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                            </uix:NClick.Target>
-                          </uix:NClick>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Start im Dialog" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
-                            <uix:NClick.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="adrHyDH3NECvE_BNsnkZkg" DesignTimeRectangle="1340, 403, 57, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='         Start       ' tag='BUTTON' type='submit' /&gt;" Guid="184dcc92-cb6e-40f5-bb22-938ee1d53b70" InformativeScreenshot="6666a7eb64426611befa4f4cc2004f20.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/AoUCD7KixUCL79JYzFN34Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                            </uix:NClick.Target>
-                          </uix:NClick>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="3" DisplayName="Neueste Aufgabe 'Kundendaten und Bestellung erfassen' oeffnen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
-                            <uix:NClick.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="PcaQoUAi_U-Zms0wBtq2kg" DesignTimeRectangle="243, 305, 308, 23" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='*Kundendaten und Bestellung erfassen*' tag='A' /&gt;" Guid="d413acf0-c44b-4713-b362-b3879609fd9c" InformativeScreenshot="c3603da4c14841cddcd52f15a06355f4.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/BWl-_GM27UCn2aqxShJRjQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                            </uix:NClick.Target>
-                          </uix:NClick>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Claim (falls noetig)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Timeout="3" Version="V5">
-                            <uix:NClick.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bz_yeABekU2lA6BZzcH-Dw" DesignTimeRectangle="1877, 336, 36, 20" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Claim' tag='BUTTON' /&gt;" Guid="5a342ab4-9e84-47a8-8cea-369d978cc7a5" InformativeScreenshot="ab16015140de7254a4b2d8631988ac91.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/9FoB1izV80efq3MQFExvaw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                            </uix:NClick.Target>
-                          </uix:NClick>
-                          <uix:NTypeInto ActivateBefore="True" DelayBefore="1" DisplayName="Feld kundeId" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;kundeId&quot;).ToString]" Version="V5">
-                            <uix:NTypeInto.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="V-kB1YqfB0qEu-F2TQq_Pw" DesignTimeRectangle="603, 463, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='kundeId' tag='INPUT' type='text' class='form-control ng-pristine ng-valid ng-valid-cam-variable-type ng-empty ng-touched' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="af2c8ab8-1970-4b7b-b36b-5855b632b0e9" InformativeScreenshot="c2a9264832b4049f6347a408acaf27c5.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/y3cT1znurEq_FBOox7_2Vg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                                <uix:TargetAnchorable.Anchors>
-                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                                    <uix:Target DesignTimeRectangle="603, 438, 72, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='       Kunden-ID     ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Kunden-ID' /&gt;" Guid="e663dfca-afdd-4cbe-a3ca-6bde8c2766cf" SearchSteps="FuzzySelector" />
-                                  </scg:List>
-                                </uix:TargetAnchorable.Anchors>
-                              </uix:TargetAnchorable>
-                            </uix:NTypeInto.Target>
-                          </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld auftragNr" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;auftragNr&quot;).ToString]" Version="V5">
-                            <uix:NTypeInto.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="AYTDiIXwZ0uqgtuQ9Obwyw" DesignTimeRectangle="603, 537, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='auftragNr' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="4dd650fc-60fd-4bfd-b501-f67ff4041944" InformativeScreenshot="b7cd3175f7123ce2edba289aef86e5a9.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/q9zlrcktTECvOIHJuQuMPw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                                <uix:TargetAnchorable.Anchors>
-                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                                    <uix:Target DesignTimeRectangle="603, 512, 112, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Auftragsnummer     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Auftragsnummer' /&gt;" Guid="000b44e3-623b-498a-860b-bed078164409" SearchSteps="FuzzySelector" />
-                                  </scg:List>
-                                </uix:TargetAnchorable.Anchors>
-                              </uix:TargetAnchorable>
-                            </uix:NTypeInto.Target>
-                          </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld produktTyp" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;produktTyp&quot;).ToString]" Version="V5">
-                            <uix:NTypeInto.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="VgezVf7XC02bxwZLjXXUEA" DesignTimeRectangle="603, 611, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='produktTyp' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="ce93340a-7d82-4c56-a10a-90b427da0a4a" InformativeScreenshot="8d1970a75249837a1e6ea969d074f33f.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/qpafk1Jt5UqcCy2tuKxUnQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                                <uix:TargetAnchorable.Anchors>
-                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                                    <uix:Target DesignTimeRectangle="603, 586, 181, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Produkt / Produktkategorie     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Produkt / Produktkategorie' /&gt;" Guid="48079dcd-251b-4497-ad81-532c068f8134" SearchSteps="FuzzySelector" />
-                                  </scg:List>
-                                </uix:TargetAnchorable.Anchors>
-                              </uix:TargetAnchorable>
-                            </uix:NTypeInto.Target>
-                          </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" DisplayName="Feld bestellmenge" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_6" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CInt(CurrentRow(&quot;bestellmenge&quot;)).ToString]" Version="V5">
-                            <uix:NTypeInto.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="LUTnFW5hIkW2SbRDT6qZEA" DesignTimeRectangle="603, 685, 1310, 34" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='bestellmenge' tag='INPUT' type='text' class='form-control ng-pristine ng-untouched ng-valid ng-valid-cam-variable-type ng-empty' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="a891ece3-1bfd-457e-922e-765554349dfd" InformativeScreenshot="af0ffa97c28cd4ae35153441be0702bc.jpg" IsResponsive="True" Reference="KNE7UtEH80OgM_qsboRzYg/cx1bzgb0D0uAmLfuAr7X9A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
-                                <uix:TargetAnchorable.Anchors>
-                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                                    <uix:Target DesignTimeRectangle="603, 660, 90, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='       Bestellmenge     ' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Bestellmenge' /&gt;" Guid="5b187410-ad8d-4c80-8cb3-9460289f9c5f" SearchSteps="FuzzySelector" />
-                                  </scg:List>
-                                </uix:TargetAnchorable.Anchors>
-                              </uix:TargetAnchorable>
-                            </uix:NTypeInto.Target>
-                          </uix:NTypeInto>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Complete" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
-                            <uix:NClick.Target>
-                              <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="-0dAAI9nxU-IlVRSQpipNA" DesignTimeRectangle="1826, 734, 87, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='       Complete     ' tag='BUTTON' type='submit' /&gt;" Guid="4822458d-4ed0-43fd-8751-f8468332f5ce" InformativeScreenshot="b86b02f59984d7b0de15429b7b861fe5.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/3_xMqeolpU29cx4H7jt7VQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                            </uix:NClick.Target>
-                          </uix:NClick>
-                          <ui:LogMessage DisplayName="Log Message Instanz gestartet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Instanz &quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot; gestartet&quot;]" />
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Prozess 'P1 Auftrag und Bestellung' waehlen" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+<uix:NClick.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='A' aaname='*P1 Auftrag und Bestellung*' /&gt;" Guid="3364187b-ab5c-49c2-ae81-230b7b9c3c35" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NClick.Target>
+</uix:NClick>
+<uix:NTypeInto ActivateBefore="True" DelayBefore="1" DisplayName="Startformular: kundeId" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_20" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;kundeId&quot;).ToString]" Version="V5">
+<uix:NTypeInto.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='INPUT' name='kundeId' /&gt;" Guid="415938d2-f991-4f8e-a722-e69891bc4cc0" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NTypeInto.Target>
+</uix:NTypeInto>
+<uix:NTypeInto ActivateBefore="True" DisplayName="Startformular: auftragNr" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_21" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;auftragNr&quot;).ToString]" Version="V5">
+<uix:NTypeInto.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='INPUT' name='auftragNr' /&gt;" Guid="946d6858-2ac6-4f2a-b471-004a80a0ff78" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NTypeInto.Target>
+</uix:NTypeInto>
+<uix:NTypeInto ActivateBefore="True" DisplayName="Startformular: produktTyp" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_22" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;produktTyp&quot;).ToString]" Version="V5">
+<uix:NTypeInto.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='INPUT' name='produktTyp' /&gt;" Guid="7053b224-a357-420f-9cab-e0732623821a" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NTypeInto.Target>
+</uix:NTypeInto>
+<uix:NTypeInto ActivateBefore="True" DisplayName="Startformular: bestellmenge" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_23" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CInt(CurrentRow(&quot;bestellmenge&quot;)).ToString]" Version="V5">
+<uix:NTypeInto.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='INPUT' name='bestellmenge' /&gt;" Guid="8cda6c99-3e97-41ff-89c0-5a152403f0b2" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NTypeInto.Target>
+</uix:NTypeInto>
+<uix:NTypeInto ActivateBefore="True" DisplayName="Startformular: lieferadresse" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_24" InteractionMode="SameAsCard" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Text="[CurrentRow(&quot;lieferadresse&quot;).ToString]" Version="V5">
+<uix:NTypeInto.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='INPUT' name='lieferadresse' /&gt;" Guid="b66ed49e-3384-4c76-b813-fddfe23b554e" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NTypeInto.Target>
+</uix:NTypeInto>
+<uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="1" DisplayName="Start im Dialog" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5">
+<uix:NClick.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='BUTTON' type='submit' aaname='*Start*' /&gt;" Guid="f9dcbc96-9860-426c-b64c-fb3a3ca6619e" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NClick.Target>
+</uix:NClick>
+<Delay DisplayName="Kurz warten, bis der Dialog zu ist" Duration="00:00:02" sap2010:WorkflowViewState.IdRef="Delay_20" />
+<uix:NCheckState DisplayName="Startdialog noch offen?" HealingAgentBehavior="Disabled" sap2010:WorkflowViewState.IdRef="NCheckState_20" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Timeout="1" Version="V5">
+<uix:NCheckState.IfExists>
+<Sequence DisplayName="Dialog noch offen" sap2010:WorkflowViewState.IdRef="Sequence_20">
+<Throw DisplayName="Fehler: Instanz wurde nicht gestartet" Exception="[New System.Exception(&quot;Startdialog ist noch offen, Instanz wurde nicht gestartet&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_20" />
+</Sequence>
+</uix:NCheckState.IfExists>
+<uix:NCheckState.IfNotExists>
+<Sequence DisplayName="Instanz gestartet" sap2010:WorkflowViewState.IdRef="Sequence_21">
+<ui:LogMessage DisplayName="Log Message Instanz gestartet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Instanz &quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot; gestartet&quot;]" />
+</Sequence>
+</uix:NCheckState.IfNotExists>
+<uix:NCheckState.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;" Guid="52fcebd6-fe28-4470-876a-ed823f91ab97" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NCheckState.Target>
+</uix:NCheckState>
+
                         </Sequence>
                       </TryCatch.Try>
                       <TryCatch.Catches>
@@ -296,6 +278,12 @@
                               </sap:WorkflowViewStateService.ViewState>
                               <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Screenshot bei Fehler" FileName="[&quot;Fehler_&quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot;.png&quot;]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,277" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Version="V5" />
                               <ui:LogMessage DisplayName="Log Message Fehler" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;Fehler bei Auftrag &quot; &amp; CurrentRow(&quot;auftragNr&quot;).ToString &amp; &quot;: &quot; &amp; exception.Message]" />
+<uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Dialog schliessen (falls offen)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_20" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="32624900-005b-48d6-bdc9-bd54bf3a2a09" Timeout="3" Version="V5">
+<uix:NClick.Target>
+<uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='modal-content' /&gt;&lt;webctrl tag='BUTTON' aaname='*Close*' /&gt;" Guid="ff17c79f-465d-465d-818e-0a73c1dba7c2" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+</uix:NClick.Target>
+</uix:NClick>
+
                             </Sequence>
                           </ActivityAction>
                         </Catch>

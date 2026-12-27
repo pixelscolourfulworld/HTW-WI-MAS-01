@@ -1,11 +1,11 @@
-kundeId;auftragNr;produktTyp;bestellmenge
-K001;A-1001;Standard Schreibtisch;2
-K002;A-1002;Standard Stuhl;5
-K003;A-1003;Standard Regal;3
-K004;A-1004;Standard Lampe;10
-K005;A-1005;Standard Schreibtisch;500
-K006;A-1006;Standard Stuhl;1000
-K007;A-1007;Massanfertigung Schrank;1
-K008;A-1008;Massanfertigung Tisch;2
-K009;A-1009;Massanfertigung Regal;1
-K010;A-1010;Massanfertigung Sideboard;3
+kundeId;auftragNr;produktTyp;bestellmenge;lieferadresse
+K001;A-1001;Orthese_Knie_M;10;Alexanderplatz 1, 10178 Berlin
+K002;A-1002;Einlage_Standard_40;25;Pariser Platz 1, 10117 Berlin
+K003;A-1003;Bandage_Sprunggelenk_M;5;Friedrich-Ebert-Straße 79, 14469 Potsdam
+K004;A-1004;Orthese_Knie_L;8;Rathausmarkt 1, 20095 Hamburg
+K005;A-1005;Schuh_Entlastung_41;1;Marienplatz 8, 80331 München
+K006;A-1006;Massanfertigung Unterschenkelorthese links;1;Augustusplatz 10, 04109 Leipzig
+K007;A-1007;Massanfertigung Rumpforthese;1;Treskowallee 8, 10318 Berlin
+K008;A-1008;Massanfertigung Handorthese rechts;1;Potsdamer Platz 1, 10785 Berlin
+K009;A-1009;Massanfertigung Fussorthesen Paar;2;Domkloster 4, 50667 Köln
+K010;A-1010;Massanfertigung Knieorthese links;1;Römerberg 23, 60311 Frankfurt am Main
