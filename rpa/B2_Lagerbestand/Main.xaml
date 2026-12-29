@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="B2_Lagerbestand" this:B2_Lagerbestand.in_User="[&quot;demo&quot;]" this:B2_Lagerbestand.in_Passwort="[&quot;demo&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="B2_Lagerbestand" this:B2_Lagerbestand.in_User="[&quot;demo&quot;]" this:B2_Lagerbestand.in_Passwort="[&quot;demo&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_User" Type="InArgument(x:String)" />
     <x:Property Name="in_Passwort" Type="InArgument(x:String)" />
@@ -45,6 +45,24 @@
       <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
       <x:String>UiPath.Platform.ObjectLibrary</x:String>
       <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -88,9 +106,36 @@
       <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="B2 Lagerbestand pruefen" sap:VirtualizedContainerService.HintSize="1281,7127" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="B2 Lagerbestand pruefen" sap:VirtualizedContainerService.HintSize="1071,10505" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd2:DataTable" Name="dtLagerbestand" />
       <Variable x:TypeArguments="x:Boolean" Default="True" Name="bWeiter" />
@@ -100,6 +145,13 @@
       <Variable x:TypeArguments="sd2:DataRow" Name="rowLager" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="intMenge" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="intBestand" />
+      <Variable x:TypeArguments="uwahm:HttpResponseSummary" Name="strTaskResponse" />
+      <Variable x:TypeArguments="x:String" Name="strTaskJson" />
+      <Variable x:TypeArguments="x:String" Name="strProcessInstanceId" />
+      <Variable x:TypeArguments="njl:JArray" Name="arrTasks" />
+      <Variable x:TypeArguments="uwahm:HttpResponseSummary" Name="responseVariables" />
+      <Variable x:TypeArguments="x:String" Name="strVariablesJson" />
+      <Variable x:TypeArguments="njl:JObject" Name="jsonVariables" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -108,13 +160,13 @@
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message B2 gestartet" sap:VirtualizedContainerService.HintSize="724,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;B2 Lagerbestand-Pruefung gestartet&quot;]" />
     <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtLagerbestand]" DisplayName="Read Range Workbook (Lagerbestand)" sap:VirtualizedContainerService.HintSize="724,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[&quot;Lagerbestand&quot;]" WorkbookPath="[&quot;Data\Lagerbestand.xlsx&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Camunda Tasklist" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="724,6702" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" ScopeGuid="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Camunda Tasklist" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="724,10080" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" ScopeGuid="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="722,6507" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="722,9885" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -122,23 +174,23 @@
             </sap:WorkflowViewStateService.ViewState>
             <uix:NCheckState DisplayName="Login-Formular sichtbar?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="688,1308" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="3" Version="V5">
               <uix:NCheckState.IfExists>
-                <Sequence DisplayName="Login-Formular wird angezeigt" sap:VirtualizedContainerService.HintSize="650,737" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence DisplayName="Login-Formular wird angezeigt" sap:VirtualizedContainerService.HintSize="450,737" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NTypeInto ActivateBefore="True" DisplayName="Benutzer eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_User]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Benutzer eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_User]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NTypeInto.Target>
                   </uix:NTypeInto>
-                  <uix:NTypeInto ActivateBefore="True" DisplayName="Passwort eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_Passwort]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" DisplayName="Passwort eingeben" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Text="[in_Passwort]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="jlLdUb55eE2CnjoKoQhuPw" DesignTimeRectangle="773, 523, 390, 34" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='password' /&gt;" Guid="7fa04c69-3eb5-4d81-c902-1b5d8e3f6a04" InformativeScreenshot="706327391440a3fd93386c1f6c48d8f0.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/MsR-aShrPUynl0HjtrKHPw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NTypeInto.Target>
                   </uix:NTypeInto>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Anmelden klicken" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Anmelden klicken" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="5AkIctUafke9d7v9DuhVjg" DesignTimeRectangle="773, 572, 390, 46" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" Guid="80b15d7a-4fc6-4e92-da13-2c6e9f407b15" InformativeScreenshot="f8f6287238ab1f59259e77e4c7588652.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/kTT_o_sENk6UPpR_3Z1FyQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
@@ -146,88 +198,235 @@
                 </Sequence>
               </uix:NCheckState.IfExists>
               <uix:NCheckState.IfNotExists>
-                <Sequence DisplayName="Bereits angemeldet - Login uebersprungen" sap:VirtualizedContainerService.HintSize="650,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Bereits angemeldet - Login uebersprungen" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message bereits angemeldet" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Bereits angemeldet, Login uebersprungen&quot;]" />
+                  <ui:LogMessage DisplayName="Log Message bereits angemeldet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Bereits angemeldet, Login uebersprungen&quot;]" />
                 </Sequence>
               </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
                 <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="62BdkOxyqEaDN66_OTkqkg" DesignTimeRectangle="743, 254, 450, 394" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='form-signin' tag='DIV' /&gt;" Guid="16700eb5-a050-45e4-a571-f0651460d8ba" InformativeScreenshot="992c7300617210781e1690446b1838a6.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/0nNhT4zYDky1ZshTt5P0Xw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NCheckState.Target>
             </uix:NCheckState>
-            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[bWeiter]" DisplayName="Solange Aufgabe Lagerbestand pruefen vorhanden" sap:VirtualizedContainerService.HintSize="688,5139" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="500">
+            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[bWeiter]" DisplayName="Solange Aufgabe Lagerbestand pruefen vorhanden" sap:VirtualizedContainerService.HintSize="688,8517" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="500">
               <ui:InterruptibleWhile.Body>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="686,5017" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="686,8395" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NCheckState DelayBefore="2" DisplayName="Aufgabe 'Lagerbestand pruefen' vorhanden?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,4957" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="5" Version="V5">
+                  <uix:NCheckState DelayBefore="2" DisplayName="Aufgabe 'Lagerbestand pruefen' vorhanden?" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,8335" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="5" Version="V5">
                     <uix:NCheckState.IfExists>
-                      <Sequence DisplayName="Aufgabe vorhanden" sap:VirtualizedContainerService.HintSize="650,4220" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                      <Sequence DisplayName="Aufgabe vorhanden" sap:VirtualizedContainerService.HintSize="650,7598" sap2010:WorkflowViewState.IdRef="Sequence_6">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <TryCatch DisplayName="Try Catch (pro Aufgabe)" sap:VirtualizedContainerService.HintSize="616,4160" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                        <TryCatch DisplayName="Try Catch (pro Aufgabe)" sap:VirtualizedContainerService.HintSize="524,7538" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                           <TryCatch.Try>
-                            <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,3266" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="522,6714" sap2010:WorkflowViewState.IdRef="Sequence_7">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName=" Aufgabe 'Lagerbestand pruefen' oeffnen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName=" Aufgabe 'Lagerbestand pruefen' oeffnen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
                                 <uix:NClick.Target>
                                   <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" DesignTimeRectangle="243, 408, 167, 23" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='                 Lagerbestand prüfen               ' class='ng-binding' tag='A' /&gt;" Guid="71f2d48d-d598-4ace-9f50-885bb7c949fb" InformativeScreenshot="9e4fe341b5d5a6b49dba79b47933a3cc.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                 </uix:NClick.Target>
                               </uix:NClick>
-                              <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Claim (falls noetig)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="3" Version="V5">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Claim (falls noetig)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Timeout="3" Version="V5">
                                 <uix:NClick.Target>
                                   <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="bz_yeABekU2lA6BZzcH-Dw" DesignTimeRectangle="1877, 336, 36, 20" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Claim' tag='BUTTON' /&gt;" Guid="5a342ab4-9e84-47a8-8cea-369d978cc7a5" InformativeScreenshot="ab16015140de7254a4b2d8631988ac91.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/9FoB1izV80efq3MQFExvaw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                 </uix:NClick.Target>
                               </uix:NClick>
-                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
                                 <uix:NClick.Target>
                                   <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="A3nGi6Ep3k23CzEQbuNztQ" DesignTimeRectangle="835, 371, 102, 37" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Description' class='ng-binding' tag='A' /&gt;" Guid="185664c5-c0ad-47f9-aa8d-bfd4436155d2" InformativeScreenshot="c6c58422e4a64ac19d393a1f0404e99e.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/5hNfiPTxdUiSFKHXlYNPJw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                 </uix:NClick.Target>
                               </uix:NClick>
-                              <uix:NGetText DisplayName="Description-Text lesen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,143" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" TextString="[strDescription]" Version="V5">
-                                <uix:NGetText.Target>
-                                  <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="zpcpwVBS9U-H1voI9Fc2yw" DesignTimeRectangle="603, 438, 1310, 20" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='ng-binding' tag='DIV' /&gt;" Guid="ccec0c84-f519-4010-8271-72b3d857076f" InformativeScreenshot="17c455af21d8156366b082cff2c7e961.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/TxU-Nsdqg0ykn9705dNt3g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                                </uix:NGetText.Target>
-                              </uix:NGetText>
-                              <Assign DisplayName="Artikel per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                              <uwah:NetHttpRequest AwsAccessKeyId="{x:Null}" AwsRegion="{x:Null}" AwsSecretAccessKey="{x:Null}" AwsSecretAccessKeySecureString="{x:Null}" AwsService="{x:Null}" BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" ConnectionId="{x:Null}" ConnectorKey="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" Headers="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" TextPayload="{x:Null}" AuthenticationType="None" ContinueOnError="True" DisableSslVerification="False" DisplayName="HTTP Request" EnableCookies="True" FileOverwrite="AutoRename" FollowRedirects="True" FormDataParts="[New List (Of FormDataPart) From _&#xA;{&#xA;&#x9;New FileFormDataPart(),&#xA;&#x9;New BinaryFormDataPart(),&#xA;&#x9;New TextFormDataPart()&#xA;}]" sap:VirtualizedContainerService.HintSize="488,277" sap2010:WorkflowViewState.IdRef="NetHttpRequest_1" InitialDelay="500" MaxRedirects="3" MaxRetryAfterDelay="30000" Method="GET" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="None" RequestUrl="http://localhost:8080/engine-rest/task?name=Lagerbestand%20pr%C3%BCfen" Result="[strTaskResponse]" RetryCount="3" RetryStatusCodes="[New List (Of System.Net.HttpStatusCode) From _&#xA;{&#xA;&#x9;System.Net.HttpStatusCode.RequestTimeout,&#xA;&#x9;System.Net.HttpStatusCode.TooManyRequests,&#xA;&#x9;System.Net.HttpStatusCode.InternalServerError,&#xA;&#x9;System.Net.HttpStatusCode.BadGateway,&#xA;&#x9;System.Net.HttpStatusCode.ServiceUnavailable,&#xA;&#x9;System.Net.HttpStatusCode.GatewayTimeout&#xA;}]" SaveRawRequestResponse="False" SaveResponseAsFile="False" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True">
+                                <uwah:NetHttpRequest.TimeoutInMiliseconds>
+                                  <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+                                    <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="10000" />
+                                  </InArgument>
+                                </uwah:NetHttpRequest.TimeoutInMiliseconds>
+                              </uwah:NetHttpRequest>
+                              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strTaskJson]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[strTaskResponse.TextContent]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:DeserializeJsonArray DisplayName="Deserialize JSON Array" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="DeserializeJsonArray_1" JsonArray="[arrTasks]" JsonString="[strTaskJson]" />
+                              <If Condition="[arrTasks IsNot Nothing AndAlso arrTasks.Count = 1]" sap:VirtualizedContainerService.HintSize="488,1071" sap2010:WorkflowViewState.IdRef="If_3">
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,583" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Anzahl gefundener Lagerbestand-Tasks: &quot; &amp; arrTasks.Count.ToString()]" />
+                                    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each currentJToken" sap:VirtualizedContainerService.HintSize="452,348" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[arrTasks]">
+                                      <ui:ForEach.Body>
+                                        <ActivityAction x:TypeArguments="njl:JToken">
+                                          <ActivityAction.Argument>
+                                            <DelegateInArgument x:TypeArguments="njl:JToken" Name="currentJToken" />
+                                          </ActivityAction.Argument>
+                                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[strProcessInstanceId]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[currentJToken("processInstanceId").ToString()]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </ui:ForEach.Body>
+                                    </ui:ForEach>
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,349" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[&quot;Keine Aufgabe 'Lagerbestand prüfen' gefunden.&quot;]" />
+                                    <Throw Exception="[New System.Exception(&quot;Bot 2 angehalten: Es wurde nicht genau eine Aufgabe 'Lagerbestand prüfen' gefunden.&quot;)]" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                                  </Sequence>
+                                </If.Else>
+                              </If>
+                              <uwah:NetHttpRequest AwsAccessKeyId="{x:Null}" AwsRegion="{x:Null}" AwsSecretAccessKey="{x:Null}" AwsSecretAccessKeySecureString="{x:Null}" AwsService="{x:Null}" BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" ConnectionId="{x:Null}" ConnectorKey="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" Headers="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" TextPayload="{x:Null}" AuthenticationType="None" ContinueOnError="True" DisableSslVerification="False" DisplayName="Camunda Prozessvariablen abrufen" EnableCookies="True" FileOverwrite="AutoRename" FollowRedirects="True" FormDataParts="[New List (Of FormDataPart) From _&#xD;&#xA;{&#xD;&#xA;&#x9;New FileFormDataPart(),&#xD;&#xA;&#x9;New BinaryFormDataPart(),&#xD;&#xA;&#x9;New TextFormDataPart()&#xD;&#xA;}]" sap:VirtualizedContainerService.HintSize="488,277" sap2010:WorkflowViewState.IdRef="NetHttpRequest_2" InitialDelay="500" MaxRedirects="3" MaxRetryAfterDelay="30000" Method="GET" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="None" RequestUrl="[&quot;http://localhost:8080/engine-rest/process-instance/&quot; &amp; strProcessInstanceId &amp; &quot;/variables&quot;]" Result="[responseVariables]" RetryCount="3" RetryStatusCodes="[New List (Of System.Net.HttpStatusCode) From _&#xD;&#xA;{&#xD;&#xA;&#x9;System.Net.HttpStatusCode.RequestTimeout,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.TooManyRequests,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.InternalServerError,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.BadGateway,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.ServiceUnavailable,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.GatewayTimeout&#xD;&#xA;}]" SaveRawRequestResponse="False" SaveResponseAsFile="False" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True">
+                                <uwah:NetHttpRequest.TimeoutInMiliseconds>
+                                  <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+                                    <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="10000" />
+                                  </InArgument>
+                                </uwah:NetHttpRequest.TimeoutInMiliseconds>
+                              </uwah:NetHttpRequest>
+                              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strVariablesJson]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[responseVariables.TextContent]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonVariables]" JsonString="[strVariablesJson]" />
+                              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_11">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:String">[strArtikel]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Artikel:\s*(.+?)\s*\|\s*Menge:").Groups(1).Value.Trim()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String">[jsonVariables("produktTyp")("value").ToString()]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Assign DisplayName="Menge per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_12">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:Int32">[intMenge]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:Int32">[CInt(System.Text.RegularExpressions.Regex.Match(strDescription, "Menge:\s*(\d+)").Groups(1).Value)]</InArgument>
+                                  <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(jsonVariables("bestellmenge")("value").ToString())]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Assign DisplayName="Auftragsnummer per Regex" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+                              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_13">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:String">[strAuftragNr]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Auftrag:\s*(\S+)").Groups(1).Value]</InArgument>
+                                  <InArgument x:TypeArguments="x:String">[jsonVariables("auftragNr")("value").ToString()]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Assign DisplayName="Artikel in Lagerbestand suchen" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="488,305" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                                <ui:CommentOut.Body>
+                                  <Sequence DisplayName="Ignorierte Aktivitäten" sap:VirtualizedContainerService.HintSize="450,194" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <uix:NGetText DisplayName="Description-Text lesen" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,134" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" TextString="[strDescription]" Version="V5">
+                                      <uix:NGetText.Target>
+                                        <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="zpcpwVBS9U-H1voI9Fc2yw" DesignTimeRectangle="603, 438, 1310, 20" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='ng-binding' tag='DIV' /&gt;" Guid="ccec0c84-f519-4010-8271-72b3d857076f" InformativeScreenshot="17c455af21d8156366b082cff2c7e961.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/TxU-Nsdqg0ykn9705dNt3g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                      </uix:NGetText.Target>
+                                    </uix:NGetText>
+                                  </Sequence>
+                                </ui:CommentOut.Body>
+                              </ui:CommentOut>
+                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="488,337" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                <ui:CommentOut.Body>
+                                  <Sequence DisplayName="Ignorierte Aktivitäten" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign DisplayName="Artikel per Regex" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[strArtikel]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Artikel:\s*(.+?)\s*\|\s*Menge:").Groups(1).Value.Trim()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </ui:CommentOut.Body>
+                              </ui:CommentOut>
+                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="488,337" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                                <ui:CommentOut.Body>
+                                  <Sequence DisplayName="Ignorierte Aktivitäten" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign DisplayName="Menge per Regex" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[intMenge]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[CInt(System.Text.RegularExpressions.Regex.Match(strDescription, "Menge:\s*(\d+)").Groups(1).Value)]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </ui:CommentOut.Body>
+                              </ui:CommentOut>
+                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="488,337" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+                                <ui:CommentOut.Body>
+                                  <Sequence DisplayName="Ignorierte Aktivitäten" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign DisplayName="Auftragsnummer per Regex" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[strAuftragNr]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strDescription, "Auftrag:\s*(\S+)").Groups(1).Value]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </ui:CommentOut.Body>
+                              </ui:CommentOut>
+                              <Assign DisplayName="Artikel in Lagerbestand suchen" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="sd2:DataRow">[rowLager]</OutArgument>
                                 </Assign.To>
@@ -235,7 +434,7 @@
                                   <InArgument x:TypeArguments="sd2:DataRow">[dtLagerbestand.AsEnumerable().FirstOrDefault(Function(r) r("produktTyp").ToString().Trim().Equals(strArtikel, StringComparison.OrdinalIgnoreCase))]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Assign DisplayName="Bestand ermitteln" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+                              <Assign DisplayName="Bestand ermitteln" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_5">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:Int32">[intBestand]</OutArgument>
                                 </Assign.To>
@@ -243,7 +442,7 @@
                                   <InArgument x:TypeArguments="x:Int32">[If(rowLager Is Nothing, 0, CInt(rowLager("bestand")))]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <If Condition="[rowLager Is Nothing]" DisplayName="Artikel nicht gefunden?" sap:VirtualizedContainerService.HintSize="452,389" sap2010:WorkflowViewState.IdRef="If_1">
+                              <If Condition="[rowLager Is Nothing]" DisplayName="Artikel nicht gefunden?" sap:VirtualizedContainerService.HintSize="488,455" sap2010:WorkflowViewState.IdRef="If_1">
                                 <If.Then>
                                   <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -254,13 +453,22 @@
                                     <ui:LogMessage DisplayName="Log Message Artikel unbekannt" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Artikel nicht im Lagerbestand gefunden: &quot; &amp; strArtikel &amp; &quot; (Bestand 0 angenommen)&quot;]" />
                                   </Sequence>
                                 </If.Then>
+                                <If.Else>
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Sequence>
+                                </If.Else>
                               </If>
-                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Tab Description" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
                                 <uix:NClick.Target>
                                   <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" DesignTimeRectangle="603, 371, 63, 37" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Form' class='ng-binding' tag='A' /&gt;" Guid="b2bbeedb-1d2a-4a67-b456-3da0c2b1de76" InformativeScreenshot="eec69acb19989d548f091b4753eb59c8.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                 </uix:NClick.Target>
                               </uix:NClick>
-                              <If Condition="[intBestand &gt;= intMenge]" DisplayName="Bestand ausreichend?" sap:VirtualizedContainerService.HintSize="452,663" sap2010:WorkflowViewState.IdRef="If_2">
+                              <If Condition="[intBestand &gt;= intMenge]" DisplayName="Bestand ausreichend?" sap:VirtualizedContainerService.HintSize="488,631" sap2010:WorkflowViewState.IdRef="If_2">
                                 <If.Then>
                                   <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,246" sap2010:WorkflowViewState.IdRef="Sequence_9">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -302,12 +510,12 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Complete" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Complete" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8b2f6d14-c3a7-4e59-b0d8-1f4a9c7e2d36" Version="V5">
                                 <uix:NClick.Target>
                                   <uix:TargetAnchorable BrowserURL="localhost/camunda/app/tasklist/default" ContentHash="-0dAAI9nxU-IlVRSQpipNA" DesignTimeRectangle="1826, 734, 87, 34" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='       Complete     ' tag='BUTTON' type='submit' /&gt;" Guid="4822458d-4ed0-43fd-8751-f8468332f5ce" InformativeScreenshot="b86b02f59984d7b0de15429b7b861fe5.jpg" Reference="KNE7UtEH80OgM_qsboRzYg/3_xMqeolpU29cx4H7jt7VQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Camunda Tasklist' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                 </uix:NClick.Target>
                               </uix:NClick>
-                              <ui:LogMessage DisplayName="Log Message Aufgabe erledigt" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Auftrag &quot; &amp; strAuftragNr &amp; &quot;: &quot; &amp; strArtikel &amp; &quot;, Menge &quot; &amp; intMenge.ToString() &amp; &quot;, Bestand &quot; &amp; intBestand.ToString() &amp; &quot;, lagerVerfuegbar=&quot; &amp; (intBestand &gt;= intMenge).ToString()]" />
+                              <ui:LogMessage DisplayName="Log Message Aufgabe erledigt" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Auftrag &quot; &amp; strAuftragNr &amp; &quot;: &quot; &amp; strArtikel &amp; &quot;, Menge &quot; &amp; intMenge.ToString() &amp; &quot;, Bestand &quot; &amp; intBestand.ToString() &amp; &quot;, lagerVerfuegbar=&quot; &amp; (intBestand &gt;= intMenge).ToString()]" />
                             </Sequence>
                           </TryCatch.Try>
                           <TryCatch.Catches>

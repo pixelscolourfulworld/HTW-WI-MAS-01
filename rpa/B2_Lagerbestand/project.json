@@ -6,7 +6,8 @@
   "dependencies": {
     "UiPath.Excel.Activities": "[3.7.2]",
     "UiPath.System.Activities": "[26.10.2]",
-    "UiPath.UIAutomation.Activities": "[26.10.10]"
+    "UiPath.UIAutomation.Activities": "[26.10.10]",
+    "UiPath.WebAPI.Activities": "[2.6.0-preview]"
   },
   "webServices": [],
   "entitiesStores": [],
@@ -55,6 +56,5 @@
   "isTemplate": false,
   "templateProjectData": {},
   "publishData": {},
-  "targetFramework": "Windows",
-  "dotNetVersion": "net10.0"
+  "targetFramework": "Windows"
 }
